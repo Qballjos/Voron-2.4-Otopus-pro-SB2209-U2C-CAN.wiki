@@ -1,31 +1,5 @@
-# Klipper Configuration U2C
+![Connection schema](https://github.com/Qballjos/Voron-2.4-Otopus-pro-EBB36-U2C-CAN/blob/fa38a1babef6be8064a5548a4d6a94035eeae96d/Aansluit%20schema.png)
 
-Used with BIGTREETECH U2C module.
-1. Enter the command
-
-`sudo nano /etc/network/interfaces.d/can0`
-
-in the SSH terminal and execute
-
-```
-allow-hotplug can0
- iface can0 can static
-   bitrate 1000000
-   up ifconfig $IFACE txqueuelen 1024
-``` 
-
-Set the CAN-BUS speed to 1M (it must be consistent with the speed set in the firmware (1000000) CAN bus speed), save (Ctrl+S)
-and exit (Ctrl+X) after modification, and enter.
-
-`sudo reboot`
-
-to restart Raspberry Pi.
-
-2. Each device on CAN bus will generate a canbus_uuid according to the UID of MCU, to find each microcontroller device ID, make sure the hardware is powered on and wired correctly, and then run:
-
- `~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`
-
-3. If an uninitialized CAN device is detected, the above command will report the device's canbus_uuid.
- Found canbus_uuid=0e0d81e4210c
-
-4. If Klipper has been running normally and connected to this device, then canbus_uuid will not be reported, which is normal.
+The Pi will be connected with usb to U2C with a usb a to usb c.
+U2C connects with usb a to usb c to the Octopus Pro.
+U2C connect with Can cable to EBB36 or SB2209.

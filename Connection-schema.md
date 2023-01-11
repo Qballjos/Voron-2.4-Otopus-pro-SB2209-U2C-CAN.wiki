@@ -7,10 +7,12 @@ Used with BIGTREETECH U2C module.
 
 in the SSH terminal and execute
 
-`allow-hotplug can0\
-  iface can0 can static\
-    bitrate 1000000\
-    up ifconfig $IFACE txqueuelen 1024`
+```
+allow-hotplug can0
+ iface can0 can static
+   bitrate 1000000
+   up ifconfig $IFACE txqueuelen 1024
+```# 
 
 Set the CAN-BUS speed to 1M (it must be consistent with the speed set in the firmware (1000000) CAN bus speed), save (Ctrl+S)
 and exit (Ctrl+X) after modification, and enter.

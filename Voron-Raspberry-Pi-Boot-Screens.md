@@ -1,4 +1,4 @@
-Source PSD and images can be found in the [GitHub repo(https://github.com/samwiseg0/misc_3dprinting/tree/main/guides/voron_rpi_bootscreen)! of [samwisego](https://github.com/samwiseg0)
+Source PSD and images can be found in the [GitHub repo](https://github.com/samwiseg0/misc_3dprinting/tree/main/guides/voron_rpi_bootscreen)! of [samwisego](https://github.com/samwiseg0)
 
 NOTE:
 This guide will only work on Raspberry Pi OS LITE images. If you are using FluiddPi or MainsailOS those images will work. The following procedure has been verified on buster and bullseye.
@@ -7,37 +7,43 @@ Start by removing all the default screens and also the Raspberry images. Also, d
 
 Edit /boot/config.txt to remove the color test/rainbow screen.
 
-sudo nano /boot/config.txt
+`sudo nano /boot/config.txt`  
+
 Add:
 
-disable_splash=1
+`disable_splash=1`  
+
 Press Ctrl+X, Y for save and Enter to return to the command line.
 
 Edit /boot/cmdline.txt
 
-sudo nano /boot/cmdline.txt
+`sudo nano /boot/cmdline.txt`  
+
 Add the following to the end of the first line
 
+```
 logo.nologo consoleblank=0 loglevel=1 quiet vt.global_cursor_default=0
 logo.nologo - Remove the Raspberry logo.
 consoleblank=0 loglevel=1 quiet - Disable the commands and various bits of the kernel
 vt.global_cursor_default=0- Removes the blinking cursor before the image loads.
+```
 Press Ctrl+X, Y for save and Enter to return to the command line.
+
 
 Remove the login prompt by running
 
-sudo systemctl disable getty@tty3
+`sudo systemctl disable getty@tty3`. 
 Add the new splash screen
 To make the image readable install fbi. fbi is a frame-buffer image viewer.
 
-Install fbi
+Install `fbi`
 
-sudo apt install fbi
+`sudo apt install fbi`. 
 It will take a few seconds to install. After this we have to create a file by
 
-sudo nano /etc/systemd/system/splashscreen.service
+`sudo nano /etc/systemd/system/splashscreen.service`. 
 Add the following:
-
+```
 [Unit]
 Description=Splash screen
 DefaultDependencies=no
@@ -52,6 +58,7 @@ StandardOutput=tty
 
 [Install]
 WantedBy=sysinit.target
+```
 
 -d/dev/fb0 - Tells fbi which framebuffer to use for displaying
 
@@ -71,7 +78,7 @@ You can find a basic guide on how to conect to the Pi and transfer a file [here]
 
 Enable the service by running
 
-sudo systemctl enable splashscreen
+`sudo systemctl enable splashscreen`  
 Now reboot the Raspberry Pi and verify your image by
 
 sudo reboot

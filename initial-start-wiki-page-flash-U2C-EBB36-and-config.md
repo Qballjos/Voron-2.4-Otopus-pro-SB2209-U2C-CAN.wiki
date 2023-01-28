@@ -50,4 +50,26 @@ Exit using ESC or Q, confirm with yes(Y)
 `make`  
 ![g0b1_canboot_make](https://user-images.githubusercontent.com/1911646/215279873-55809f8c-138a-4ae0-8959-9a596449b5a5.png)
 
+### Hookup the board for flashing:
+
+1. Add the 5v jumper to the pins highlighted below.  
+![ebb36_v1 1_reset](https://user-images.githubusercontent.com/1911646/215280222-92c3123a-b94d-4cf1-8456-4b16a9c222b9.png)
+
+2. Connect your device to your PI via USB
+
+3. Hold the RESET button and BOOT shown above
+* Release reset
+* Release boot
+
+4. Verify the device is in bootloader moad by using `lsusb`  
+* you should see something like  
+`Bus 001 Device 005: ID 0483:df11 STMicroelectronics STM Device in DFU Mode`  
+
+5. Flash the canboot bootloader to the board YOUR DeviceID (0483:df11) may be different CHECK IT! (see step 2)  
+
+6. ERASE AND FLASH THE CANBOOT FIRMWARE  
+`sudo dfu-util -a 0 -D ~/CanBoot/out/canboot.bin --dfuse-address 0x08000000:force:mass-erase:leave -d 0483:df11`  
+![canboot_bootloader_flash](https://user-images.githubusercontent.com/1911646/215281769-e5eb7282-68cb-4414-bebc-752703ece8e6.png)
+
+
 

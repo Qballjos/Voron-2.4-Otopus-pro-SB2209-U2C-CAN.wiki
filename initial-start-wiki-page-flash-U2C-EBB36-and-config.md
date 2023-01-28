@@ -1,0 +1,53 @@
+### U2C
+Flash the lastets firmware on your U2C from [bigtreetech](https://github.com/bigtreetech/U2C/blob/master/firmware/U2C_V2_STM32G0B1.bin) with [STM32Cubeprogrammer](https://www.st.com/en/development-tools/stm32cubeprog.html)
+
+Press the button on your U2C when connecting it to your computer to set it in DFU mode.
+Open STM32Cubprogrammer and click the connect button.
+
+Select full erase and then select the downloaded firmware file Start programming.
+
+when completed disconnect the U2C from your system en connect it to you klipper system.
+
+SSH in to your pi running klipper.
+
+create a CAN interface:
+
+sudo nano `/etc/network/interfaces.d/can0`
+
+add the following:
+```
+allow-hotplug can0
+iface can0 can static
+ bitrate 500000
+ up ifconfig $IFACE txqueuelen 256
+ pre-up ip link set can0 type can bitrate 500000
+ pre-up ip link set can0 txqueuelen 256
+```
+and press Ctrl+X to save.
+you can now reboot the pi with sudo reboot
+
+Once the pi has rebooted you can run the ip -s link show can0 command to check your network status.
+
+The key thing to note is that the network is UP for now.
+
+### EBB36
+Generate the CANboot firmware file
+
+1. clone the CanBoot repository to your pi  
+`cd ~/`  
+`git clone https://github.com/Arksine/CanBoot`  
+
+2. run the following  
+`cd CanBoot`  
+`make menuconfig`  
+
+3. Configure your makefile for the EBB 36 / 42 v1.1/v1.2 with STM32G0B1  
+![ebb36-42_v1 1_make](https://user-images.githubusercontent.com/1911646/215279848-6f03c628-66c8-45d9-9d3e-7e5d7d393e03.png)  
+Exit using ESC or Q, confirm with yes(Y)
+
+4. Build the firmware  
+`make clean`  
+`make`  
+![g0b1_canboot_make](https://user-images.githubusercontent.com/1911646/215279873-55809f8c-138a-4ae0-8959-9a596449b5a5.png)
+
+

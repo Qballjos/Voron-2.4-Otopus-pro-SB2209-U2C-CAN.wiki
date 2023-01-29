@@ -50,7 +50,7 @@ Exit using ESC or Q, confirm with yes(Y)
 `make`  
 ![g0b1_canboot_make](https://user-images.githubusercontent.com/1911646/215279873-55809f8c-138a-4ae0-8959-9a596449b5a5.png)
 
-### Hookup the board for flashing:
+### Hookup the board for flashing Canboot
 
 1. Add the 5v jumper to the pins highlighted below.  
 ![ebb36_v1 1_reset](https://user-images.githubusercontent.com/1911646/215280222-92c3123a-b94d-4cf1-8456-4b16a9c222b9.png)
@@ -70,6 +70,49 @@ Exit using ESC or Q, confirm with yes(Y)
 6. ERASE AND FLASH THE CANBOOT FIRMWARE  
 `sudo dfu-util -a 0 -D ~/CanBoot/out/canboot.bin --dfuse-address 0x08000000:force:mass-erase:leave -d 0483:df11`  
 ![canboot_bootloader_flash](https://user-images.githubusercontent.com/1911646/215281769-e5eb7282-68cb-4414-bebc-752703ece8e6.png)
+
+> NOTE: If you see an error after the above, don’t worry its fine, provided you have the “File Downloaded Sucessfully” and text above
+
+### Making Klipper Firmware
+
+1. Power off the Board, and insert the CANBUS cable
+
+2. Wait for the device to boot and ensure your CAN0 network is up and you can see the device  
+`~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`  
+**OR**  
+`~/CanBoot/scripts/flash_can.py -i can0 -q`  
+You should see something like  
+`"Found canbus_uuid=XXXXXXXXXX, Application: CanBoot"`  
+
+3. Assuming the above gave you a UUID you can now flash Klipper to your board via CanBoot…  
+`cd ~/klipper`  
+`make menuconfig`  
+
+Enable low level configuratation set the following.  
+![g0b1_klipper_make](https://user-images.githubusercontent.com/1911646/215310365-3e9f7466-6ab2-46ff-97ae-ea239021f9c8.png)  
+
+Hit Q to exit and select Y to save changes.  
+
+`make clean`  
+`make`  
+
+### Flashing Klipper firmware
+
+`python3 ~/CanBoot/scripts/flash_can.py -i can0 -f ~/klipper/out/klipper.bin -u MYUUID`  
+![canboot_flash](https://user-images.githubusercontent.com/1911646/215310453-97444346-3df3-4b57-9170-f2cf292b5fda.png)  
+
+If all is well you now have a klipper firmware on your SHT.
+
+To verify this you can query the canbus uuid with  
+`~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0`  
+
+You should see something like  
+`"Found canbus_uuid=XXXXXXXXXX, Application: Klipper"`  
+
+> The ebb36.cfg can be found in the klipper folder
+
+
+
 
 
 

@@ -3,6 +3,8 @@ Source PSD and images can be found in the [GitHub repo](https://github.com/samwi
 NOTE:
 This guide will only work on Raspberry Pi OS LITE images. If you are using FluiddPi or MainsailOS those images will work. The following procedure has been verified on buster and bullseye.
 
+### Disable default boot screen
+
 Start by removing all the default screens and also the Raspberry images. Also, disable all the bootup lines.
 
 Edit /boot/config.txt to remove the color test/rainbow screen.
@@ -35,6 +37,9 @@ Remove the login prompt by running
 `sudo systemctl disable getty@tty3`. 
 Add the new splash screen
 To make the image readable install fbi. fbi is a frame-buffer image viewer.
+
+
+### Install bootscreen manager
 
 Install `fbi`
 

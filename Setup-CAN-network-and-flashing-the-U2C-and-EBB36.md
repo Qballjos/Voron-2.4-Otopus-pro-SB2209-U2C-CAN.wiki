@@ -30,7 +30,7 @@ Once the pi has rebooted you can run the ip -s link show can0 command to check y
 
 The key thing to note is that the network is UP for now.
 
-### EBB36
+### Create cannot firmware for EBB36
 Generate the CANboot firmware file
 
 1. clone the CanBoot repository to your pi  
@@ -50,7 +50,7 @@ Exit using ESC or Q, confirm with yes(Y)
 `make`  
 ![g0b1_canboot_make](https://user-images.githubusercontent.com/1911646/215279873-55809f8c-138a-4ae0-8959-9a596449b5a5.png)
 
-### Hookup the board for flashing Canboot
+### Flashing Canboot firmware on EBB36
 
 1. Add the 5v jumper to the pins highlighted below.  
 ![ebb36_v1 1_reset](https://user-images.githubusercontent.com/1911646/215280222-92c3123a-b94d-4cf1-8456-4b16a9c222b9.png)
@@ -73,7 +73,7 @@ Exit using ESC or Q, confirm with yes(Y)
 
 > NOTE: If you see an error after the above, don’t worry its fine, provided you have the “File Downloaded Sucessfully” and text above
 
-### Making Klipper Firmware
+### Making Klipper Firmware for EBB36
 
 1. Power off the Board, and insert the CANBUS cable
 
@@ -96,7 +96,7 @@ Hit Q to exit and select Y to save changes.
 `make clean`  
 `make`  
 
-### Flashing Klipper firmware
+### Flashing Klipper firmware on EBB36
 
 `python3 ~/CanBoot/scripts/flash_can.py -i can0 -f ~/klipper/out/klipper.bin -u MYUUID`  
 ![canboot_flash](https://user-images.githubusercontent.com/1911646/215310453-97444346-3df3-4b57-9170-f2cf292b5fda.png)  

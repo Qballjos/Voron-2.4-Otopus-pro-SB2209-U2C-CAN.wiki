@@ -1,6 +1,6 @@
-<p class="callout info">WARNING: Do not leave HE0 or HE1 connected.
-There have been reports of Octopus boards coming preloaded with a firmware that turns on all heaters and fans as soon as you power up the board. As a result, we recommend leaving the heaters disconnected until after loading the klipper firmware</p>
-The firmware update process for both Octopus and Octopus Pro is the same so the guides have been combined.
+> **Warning**  
+> Do not leave HE0 or HE1 connected.
+There have been reports of Octopus boards coming preloaded with a firmware that turns on all heaters and fans as soon as you power up the board. As a result, we recommend leaving the heaters disconnected until after loading the klipper firmware
 
 ### Prerequisites
 * Klipper must be installed onto the Raspberry Pi

@@ -30,7 +30,7 @@ Once the pi has rebooted you can run the ip -s link show can0 command to check y
 
 The key thing to note is that the network is UP for now.
 
-### Create cannot firmware for EBB36
+### Create Canboot firmware for EBB36
 Generate the CANboot firmware file
 
 1. clone the CanBoot repository to your pi  

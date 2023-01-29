@@ -8,6 +8,6 @@ Here I'll be adding al steps to get the config to work but as mentioned this is 
 
 3. [Flash Octopus Pro](https://github.com/Qballjos/Voron-2.4-Otopus-pro-EBB36-U2C-CAN/wiki/Flashing-Octopus-Pro)
 
-4. [Set CAN net work and flash U2C and EBB36](https://github.com/Qballjos/Voron-2.4-Otopus-pro-EBB36-U2C-CAN/wiki/Setup-CAN-network-and-flashing-the-U2C-and-EBB36)
+4. [Set CAN network and flash U2C and EBB36](https://github.com/Qballjos/Voron-2.4-Otopus-pro-EBB36-U2C-CAN/wiki/Setup-CAN-network-and-flashing-the-U2C-and-EBB36)
 
 * [Connection schematics](https://github.com/Qballjos/Voron-2.4-Otopus-pro-EBB36-U2C-CAN/wiki/Connection-schema)

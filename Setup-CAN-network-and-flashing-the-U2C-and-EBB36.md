@@ -111,6 +111,11 @@ You should see something like
 
 > The ebb36.cfg can be found in the klipper folder
 
+### Wiring the U2C an EBB36 for CAN
+
+_**Pay attention to the pinout for power and communications!!! **_
+![ebb36 wiring](https://user-images.githubusercontent.com/1911646/215311009-5111cb71-326f-4e28-ba19-f4d0e6dcfa3c.png)
+![U2C wiring](https://user-images.githubusercontent.com/1911646/215311011-03679f55-7ac7-4bd1-91dd-3a2dbeaeebae.png)
 
 
 

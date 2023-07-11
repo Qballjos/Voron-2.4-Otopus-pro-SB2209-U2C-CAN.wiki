@@ -1,3 +1,7 @@
+If you use systemd-networkd
+
+check >[systemd-networkd](https://maz0r.github.io/klipper_canbus/extras/systemd-networkd.html)< 
+
 ### U2C
 Flash the lastets firmware on your U2C from [bigtreetech](https://github.com/bigtreetech/U2C/blob/master/firmware/U2C_V2_STM32G0B1.bin) with [STM32Cubeprogrammer](https://www.st.com/en/development-tools/stm32cubeprog.html)
 

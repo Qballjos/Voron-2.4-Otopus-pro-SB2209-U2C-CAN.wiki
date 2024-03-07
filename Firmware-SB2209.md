@@ -1,10 +1,12 @@
 # 120 ohm Termination Resistor
 The header for the 120R termination resistor is circled in purple
-![](Pasted%20image%2020240307110406.png)
+
+[![301382994-2eddc105-c64f-4d00-9b8d-6f0ba0c23a82.png](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/scaled-1680-/301382994-2eddc105-c64f-4d00-9b8d-6f0ba0c23a82.png)](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/301382994-2eddc105-c64f-4d00-9b8d-6f0ba0c23a82.png)
 
 # DFU mode
 
-1. Add a jumper as shown in the image below so the board can be powered via a USB connection ![image](https://user-images.githubusercontent.com/124253477/226155311-c90b3571-72db-4f77-8b35-5e825cba9937.png)
+Add a jumper as shown in the image below so the board can be powered via a USB connection
+[![226155311-c90b3571-72db-4f77-8b35-5e825cba9937.png](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/scaled-1680-/226155311-c90b3571-72db-4f77-8b35-5e825cba9937.png)](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/226155311-c90b3571-72db-4f77-8b35-5e825cba9937.png)
 2. Connect your device to your Pi via USB
 3. 1. Press and hold the `RESET` and `BOOT` buttons down (button locations shown in step 1)
     a. Release `RESET` button
@@ -22,10 +24,7 @@ Bus 001 Device 005: ID 0483:df11 STMicroelectronics STM Device in DFU Mode
    cd katapult
    make menuconfig  
    ```
-
-
-![](Pasted%20image%2020240307110728.png)
-
+[![228764307-36da2c3a-393d-43d9-b370-4eb31d231c27.png](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/scaled-1680-/228764307-36da2c3a-393d-43d9-b370-4eb31d231c27.png)](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/228764307-36da2c3a-393d-43d9-b370-4eb31d231c27.png)
 2. Exit using `ESC` or `Q`, then confirm with yes (`Y`)
 
 3. build the firmware:
@@ -34,7 +33,7 @@ Bus 001 Device 005: ID 0483:df11 STMicroelectronics STM Device in DFU Mode
    make      
 # Klipper Config
 
-4. with the Octopus pro in DFU mode, Verify this via the `lsusb` command, which should look something like this:
+4. with the SB2209 in DFU mode, Verify this via the `lsusb` command, which should look something like this:
 ```
 Bus 001 Device 005: ID 0483:df11 STMicroelectronics STM Device in DFU Mode
 ```
@@ -53,9 +52,9 @@ sudo dfu-util -a 0 -D ~/katapult/out/katapult.bin --dfuse-address 0x08000000:for
 
 1. Change directories into the klipper directory via `cd ~/klipper`
 2. type `make menuconfig` and adjust things so it looks like the screenshot below
-![](221349102-cd2f4060-9c29-44aa-b722-9883262b2fc3.png)
+[![221349102-cd2f4060-9c29-44aa-b722-9883262b2fc3.png](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/scaled-1680-/221349102-cd2f4060-9c29-44aa-b722-9883262b2fc3.png)](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/221349102-cd2f4060-9c29-44aa-b722-9883262b2fc3.png)
 
-3. Exit, saving the changes, then build klipper by typing
+4. Exit, saving the changes, then build klipper by typing
 ```
 make clean
 make

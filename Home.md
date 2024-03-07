@@ -10,7 +10,7 @@ Here I'll be adding al steps to get the config to work but as mentioned this is 
 
 4. [Install Katapult](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Install-Katapult)
 
-5. [Update U2C Firmware}(https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/U2C-Firmware-update)
+5. [Update U2C Firmware](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/U2C-Firmware-update)
 
 6. [Octopus Pro Firmware](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Flashing-Octopus-Pro)
 

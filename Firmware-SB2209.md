@@ -31,7 +31,6 @@ Bus 001 Device 005: ID 0483:df11 STMicroelectronics STM Device in DFU Mode
    ```
    make clean
    make      
-# Klipper Config
 
 4. with the SB2209 in DFU mode, Verify this via the `lsusb` command, which should look something like this:
 ```

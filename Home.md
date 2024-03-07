@@ -8,7 +8,15 @@ Here I'll be adding al steps to get the config to work but as mentioned this is 
 
 3. [Setup CAN network](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Setup-CAN-network)
 
-4. [Flash Octopus Pro](https://github.com/Qballjos/Voron-2.4-Otopus-pro-EBB36-U2C-CAN/wiki/Flashing-Octopus-Pro)
+4. [Install Katapult](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Install-Katapult)
+
+5. [Update U2C Firmware}(https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/U2C-Firmware-update)
+
+6. [Octopus Pro Firmware](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Flashing-Octopus-Pro)
+
+7. [SB2209 Firmware](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Firmware-SB2209)
+
+8. [Final steps for CAN](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Final-steps-for-CAN)
 
 * [Connection schematics](https://github.com/Qballjos/Voron-2.4-Otopus-pro-EBB36-U2C-CAN/wiki/Connection-schema)
 

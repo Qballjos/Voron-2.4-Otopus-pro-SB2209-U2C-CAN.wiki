@@ -1,48 +1,88 @@
->:warning:**Warning**  
-> Do not leave HE0 or HE1 connected.
-There have been reports of Octopus boards coming preloaded with a firmware that turns on all heaters and fans as soon as you power up the board. As a result, we recommend leaving the heaters disconnected until after loading the klipper firmware
+# 120 ohm Termination Resistor
 
-### Prerequisites
-* Klipper must be installed onto the Raspberry Pi
-* It is desirable, though not strictly necessary to have a small sdcard available
-* Even if you intend to power your Pi with the Octopus, during this flashing process, you will find it far more convenient to power your Pi from some other source, such as a regular * USB power supply
-* Voron Design recommends using USB to control the Octopus, which simply requires connecting a USB-A to USB-C cable between the Octopus and Pi. If you prefer a UART connection, please consult the [BigTreeTech documentation](https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-V1.0/tree/master/Octopus%20works%20on%20Voron%20v2.4/Firmware/Klipper) for the necessary configuration adjustments
+There is a permanent 120 ohm termination resistor soldered to the board, no need to add a jumper to enable it and also no ability to disable it.
 
-### Build Firmware Image
-* Login to the Raspberry Pi
-* Run the following:
+# DFU Mode
+To put the octopus into DFU mode you need to put in the boot jumper and press the reset button. The “power over USB” jumper isn’t needed if you already have 24v hooked up to the octopus.
+
+[![Scherm­afbeelding 2024-03-07 om 13.38.54.png](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/scaled-1680-/schermafbeelding-2024-03-07-om-13-38-54.png)](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/schermafbeelding-2024-03-07-om-13-38-54.png)
+
+**The BTT Octopus comes in many variations of MCU chip. Make sure you pick the correct config for the MCU chip you have**
+
+
+
+# Flash Katapult
+
+1. Go into your Katapult directory and start the config.
 ```
- sudo apt install make
- cd ~/klipper
- make clean
- make menuconfig
+cd katapult
+make menuconfig
 ```
-* In the menu structure there are a number of items to be selected.
-1. Select “Enable extra low-level configuration options”
-2. Set the micro-controller architecture is set to `STMicroelectronics STM32`
-3. Set the Processor model to `STM32F446` or `STM32F429` (Depends on the MCU of your motherboard)
-4. Set the Bootloader offset to `32KiB bootloader`
-5. Set the Clock Reference to `12 MHz crystal(for STM32F446)` or `8 MHz crystal (for STM32F429`)
-6. Set the Communication interface to USB (on `PA11/PA12`) (note: see [BigTreeTech documentation ](https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-V1.0/tree/master/Octopus%20works%20on%20Voron%20v2.4/Firmware/Klipper)if you intend to use UART rather than USB)
-* Once the configuration is selected, press q to exit, and “Yes” when asked to save the configuration.
-* Run the command `make`
-* The make command, when completed, creates a firmware file klipper.bin which is stored in the folder `/home/pi/klipper/out`.
 
-### DFU FIRMWARE INSTALL
-* Requires a USB connection
-* Requires the installation of an extra jumper on the Octopus
-* Does NOT require an sdcard
+## Katapult Config
+
+[![286884842-673ce3c6-5bd7-48a8-bcd4-99aeefb0f0a2.png](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/scaled-1680-/286884842-673ce3c6-5bd7-48a8-bcd4-99aeefb0f0a2.png)](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/286884842-673ce3c6-5bd7-48a8-bcd4-99aeefb0f0a2.png)
+
+2. Exit using `ESC` or `Q`, then confirm with yes (`Y`)
+3. build the firmware:
+
+```
+make clean
+make
+```
+
+4. with the Octopus pro in DFU mode, Verify this via the `lsusb` command, which should look something like this:
+
+```
+Bus 001 Device 005: ID 0483:df11 STMicroelectronics STM Device in DFU Mode
+```
+
+5. Record the device ID (the part after `ID` above, but yours may be different)
+   
+6. Run the following command to erase and flash the EBB with Katapult (again, VERIFY your device ID. The ID is at the end of the command below):
+
+```
+sudo dfu-util -a 0 -D ~/katapult/out/katapult.bin --dfuse-address 0x08000000:force:mass-erase:leave -d 0483:df11
+```
+
+7. The board will now be flashed. It will look similar to what is shown below. NOTE: If you see any mention of an error after the `File downloaded successfully` message, it can be ignored.
 
 
-1. Power off Octopus
-2. Install the BOOT0 jumper
-3. Connect Octopus & Pi via USB-C
-4. Power on Octopus
-5. From your ssh session, run `cd ~/klipper` to make sure you are in the correct directory
-6. Run `lsusb`. and find the ID of the dfu device. The device is typically named STM Device in DFU mode.
-7. If you do not see a DFU device in the list, press the reset button next to the USB connector and run `lsusb` again.
-8. Run `make flash FLASH_DEVICE=1234:5678` replace `1234:5678` with the ID from the previous step. Note that the ID is in hexadecimal, it only contains the numbers 0-9 and letters A-F.
-9. Power off the Octopus
-10. Remove the jumper from BOOT0 and 3.3V
-11. Power on the Octopus
-12. You can confirm that the flash was successful by running `ls /dev/serial/by-id`. If the flash was successful, this should now show a klipper device.
+
+# Flash Klipper
+
+1. Change directories into the klipper directory via `cd ~/klipper`
+2. type `make menuconfig` and adjust things so it looks like the screenshot below
+## Klipper USB-CAN-Bridge Config
+
+[![221378034-ac82a51e-6ba7-4288-8186-91a6733dbd2f.png](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/scaled-1680-/221378034-ac82a51e-6ba7-4288-8186-91a6733dbd2f.png)](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/221378034-ac82a51e-6ba7-4288-8186-91a6733dbd2f.png)
+
+3. Exit, saving the changes, then build klipper by typing
+```
+make clean
+make
+```
+
+4. Find your UUID by running this command:
+```
+sudo service klipper stop
+python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+5. It should return something like:
+```
+"Detected UUID: XXXXXXXXXX, Application: Katapult"
+```
+6. Record the UUID. This is YOUR uuid and will be used for the next step and in your cfg files.
+7. Now its time to flash klipper via CAN! Run the following command, substituting your uuid:
+```
+python3 ~/katapult/scripts/flashtool.py -i can0 -u b6d9de35f24f -f ~/klipper/out/klipper.bin
+```
+8. The Mainboard will be flashed and you should see a message about success, etc. Requery for uuids again via:
+```
+ python3 ~/katapult/scripts/flashtool.py -i can0 -q
+```
+but now, notice how it shows **Klipper** for the application! Yay!
+9. Restart klipper via
+```
+sudo service klipper start
+```

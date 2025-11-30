@@ -51,8 +51,8 @@ sudo dfu-util -a 0 -D ~/katapult/out/katapult.bin --dfuse-address 0x08000000:for
 
 # Flash Klipper
 
-1. Change directories into the klipper directory via `cd ~/klipper`
-2. type `make menuconfig` and adjust things so it looks like the screenshot below
+1. Change directories into the klipper directory via `cd ~/klipper`
+2. type `make menuconfig` and adjust things so it looks like the screenshot below
 ## Klipper USB-CAN-Bridge Config
 
 [![221378034-ac82a51e-6ba7-4288-8186-91a6733dbd2f.png](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/scaled-1680-/221378034-ac82a51e-6ba7-4288-8186-91a6733dbd2f.png)](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/221378034-ac82a51e-6ba7-4288-8186-91a6733dbd2f.png)
@@ -63,26 +63,32 @@ make clean
 make
 ```
 
-4. Find your UUID by running this command:
+4. **⚠️ CRITICAL STEP**: After flashing the Octopus Pro in DFU mode, you **MUST** connect it via CAN bus (not USB). 
+   - Disconnect any USB connection to the Octopus Pro
+   - Connect the Octopus Pro to your CAN bus network (via U2C or directly)
+   - The CAN network will **ONLY** work when connected via CAN bus after initial flash
+   - This is the most common mistake - USB connection will prevent CAN bus from working
+
+5. Find your UUID by running this command:
 ```
 sudo service klipper stop
 python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
-5. It should return something like:
+6. It should return something like:
 ```
 "Detected UUID: XXXXXXXXXX, Application: Katapult"
 ```
-6. Record the UUID. This is YOUR uuid and will be used for the next step and in your cfg files.
-7. Now its time to flash klipper via CAN! Run the following command, substituting your uuid:
+7. Record the UUID. This is YOUR uuid and will be used for the next step and in your cfg files.
+8. Now its time to flash klipper via CAN! Run the following command, substituting your uuid:
 ```
 python3 ~/katapult/scripts/flashtool.py -i can0 -u b6d9de35f24f -f ~/klipper/out/klipper.bin
 ```
-8. The Mainboard will be flashed and you should see a message about success, etc. Requery for uuids again via:
+9. The Mainboard will be flashed and you should see a message about success, etc. Requery for uuids again via:
 ```
  python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
-but now, notice how it shows **Klipper** for the application! Yay!
-9. Restart klipper via
+but now, notice how it shows **Klipper** for the application! Yay!
+10. Restart klipper via
 ```
 sudo service klipper start
 ```

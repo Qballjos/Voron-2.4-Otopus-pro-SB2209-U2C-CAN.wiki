@@ -62,7 +62,9 @@ If your setup is all randomly connected, then just pick the two “most edge” 
 ### CAN Adapter/Mainboard
 Some boards (Like the BTT Octopus) have the 120 ohm resistor permenantly connceted across the CanH/L wires, so nothing you need to do there. Others will have a two-pin header (sometimes labelled “120R”) that you can put a jumper on and this will bring the termination resistor into the circuit.
 
-The same can be said for dedicated USB CAN adapters (like the U2C). Most will have a a header that you can put a jumper on to enable the resistor.
+The same can be said for dedicated USB CAN adapters (like the U2C). Most will have a header that you can put a jumper on to enable the resistor.
+
+**⚠️ IMPORTANT for U2C v2.1**: For the U2C v2.1, you need to **REMOVE the 120R jumper** (not add it). The U2C should NOT have the 120R jumper installed when used with Octopus Pro + EBB SB2209 setup. Remove the jumper before connecting to the CAN bus network.
 
 ### Toolhead
 Nearly all Toolheads will have a two-pin header (sometimes labelled 120R) that you can put a jumper on to bring the 120 ohm resistor into the circuit.

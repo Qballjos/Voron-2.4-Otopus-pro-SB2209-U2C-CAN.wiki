@@ -359,13 +359,20 @@ Should see your SB2209 UUID (e.g., `a863bc1811c2`)
 
 KAMP automatically creates bed meshes only where your print will be, saving time and reducing probe wear.
 
-1. Install KAMP via Moonraker Update Manager or manually
-2. Configure KAMP settings
-3. Update your macros to use KAMP
+1. **Configure your slicer** (OrcaSlicer or BambuLab Studio):
+   - Set firmware type to **Klipper** (not Marlin)
+   - Ensure start G-code calls `PRINT_START` macro
+   - **Do NOT** include `BED_MESH_CALIBRATE` in start G-code (KAMP handles this)
+   - Enable G-code thumbnails for KlipperScreen (optional)
+2. Install KAMP via Moonraker Update Manager or manually
+3. Configure KAMP settings
+4. Verify object labeling is working in your slicer
 
-📖 **Detailed Guide**: [KAMP Setup](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/KAMP-Setup)
+📖 **Detailed Guide**: [KAMP Setup](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/KAMP-Setup) - Includes detailed slicer configuration instructions
 
-**Verification**: KAMP creates adaptive meshes when starting prints
+**Verification**: 
+- KAMP creates adaptive meshes when starting prints
+- Object labeling verified in sliced G-code files
 
 ---
 

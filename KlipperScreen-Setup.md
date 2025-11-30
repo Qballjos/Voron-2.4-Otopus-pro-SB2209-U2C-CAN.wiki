@@ -147,20 +147,19 @@ KlipperScreen provides a touchscreen interface for your 3D printer, allowing you
    printer_name: Voron 2.4
    use_dpms: False
    show_heater_power: True
+   print_sort_dir: date_desc
+   theme: material-dark
    
    # Webcam integration (if using Crowsnest)
    [printer _PRINTER_]
    camera_url: http://127.0.0.1/webcam/?action=stream
    ```
    
-   **Note**: Replace `_PRINTER_` with your actual printer name, or use the default printer name. The camera URL should match your Crowsnest webcam configuration.
-   print_sort_dir: date_desc
-   theme: material-dark
-   
-   [printer Voron_2.4]
-   # Webcam URL (use absolute URL for KlipperScreen compatibility)
-   camera_url: http://YOUR_PRINTER_IP:8080/?action=stream
-   ```
+   **Note**: 
+   - Replace `_PRINTER_` with your actual printer name, or use the default printer name
+   - The camera URL should match your Crowsnest webcam configuration
+   - Use `127.0.0.1` (localhost) for local access, or your printer's IP address
+   - Some KlipperScreen versions may require absolute URLs instead of relative paths
 
 ### Step 3: Start KlipperScreen Service
 

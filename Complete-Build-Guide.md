@@ -11,7 +11,7 @@ Before starting, ensure you have:
 - ✅ BigTreeTech Octopus Pro v1.1 (or compatible)
 - ✅ BigTreeTech EBB SB2209 v1.0
 - ✅ BigTreeTech U2C v2.1
-- ✅ **Raspberry Pi 5 with Compute Module 4 (CM4)** - Recommended setup
+- ✅ **BigTreeTech Raspberry Pad 5 with Compute Module 4 (CM4)** - Recommended setup
   - Alternative: Raspberry Pi 4B (4GB+), Raspberry Pi 3B+, or other compatible SBC
 - ✅ **CM4 eMMC storage** (32GB+ recommended) or MicroSD card (32GB+ recommended, Class A1 or better)
 - ✅ StealthBurner toolhead
@@ -43,9 +43,9 @@ Follow these steps **in order** for a successful setup:
 #### Step 1: Install MainsailOS
 **Time: ~30-45 minutes**
 
-**Note**: This guide is optimized for **Raspberry Pi 5 with Compute Module 4 (CM4)**. If using a different Raspberry Pi model, the process is similar but may have minor differences.
+**Note**: This guide is optimized for **BigTreeTech Raspberry Pad 5 with Compute Module 4 (CM4)**. If using a different CM4 carrier board or Raspberry Pi model, the process is similar but may have minor differences.
 
-1. Download and flash MainsailOS to your Raspberry Pi 5 / CM4
+1. Download and flash MainsailOS to your Raspberry Pad 5 / CM4
    - **For CM4 with eMMC**: Flash to eMMC storage using CM4 IO Board or compatible carrier
    - **For CM4 Lite**: Flash to MicroSD card
    - **For standard Pi**: Flash to MicroSD card
@@ -54,7 +54,7 @@ Follow these steps **in order** for a successful setup:
 4. Complete first boot and updates
 
 📖 **Detailed Guides**:
-- **[Flashing CM4 MainsailOS](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Flashing-CM4-MainsailOS)** - **Use this guide for Raspberry Pi 5 with CM4!**
+- **[Flashing CM4 MainsailOS](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Flashing-CM4-MainsailOS)** - **Use this guide for BigTreeTech Raspberry Pad 5 with CM4!**
 - [Mainsail OS Installation](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Mainsail-OS-install) - General guide for standard Raspberry Pi
 
 **Verification**: Access Mainsail web interface at `http://mainsailos.local` or your Pi's IP address
@@ -298,7 +298,7 @@ Should see your SB2209 UUID (e.g., `a863bc1811c2`)
    - Review probe settings for Voron Tap
    - Check stepper motor directions and limits
    - Verify build volume (300mm for your printer)
-   - **CM4 Temperature Fan**: The configuration includes `[temperature_fan CM4]` for monitoring and cooling the Compute Module 4. This is already configured for Raspberry Pi 5 with CM4 setup.
+   - **CM4 Temperature Fan**: The configuration includes `[temperature_fan CM4]` for monitoring and cooling the Compute Module 4. This is already configured for Raspberry Pad 5 with CM4 setup.
 
 4. **Verify all include paths are correct** in `printer.cfg`:
    ```ini

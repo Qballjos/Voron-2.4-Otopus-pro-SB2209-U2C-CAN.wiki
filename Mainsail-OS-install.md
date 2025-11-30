@@ -4,7 +4,7 @@
 
 ### Requirements
 - **Raspberry Pi**: 
-  - **Recommended**: Raspberry Pi 5 with Compute Module 4 (CM4) - This guide is optimized for this setup
+  - **Recommended**: BigTreeTech Raspberry Pad 5 with Compute Module 4 (CM4) - This guide is optimized for this setup
   - **Alternative**: Raspberry Pi 4B (4GB+ RAM), Raspberry Pi 3B+, or other compatible models
 - **Storage**:
   - **For CM4**: eMMC storage (32GB+ recommended) or MicroSD card (32GB+ recommended, Class A1 or better)
@@ -70,24 +70,24 @@ When opening Raspberry Pi Imager you will be presented with the following:
 
 ### Step 6: Eject and Insert Storage / Boot
 1. **For MicroSD card**: Safely eject the SD card from your computer and insert it into your Raspberry Pi
-2. **For CM4 with eMMC**: If using eMMC, the image is already on the module. Insert the CM4 into your Raspberry Pi 5 carrier board
+2. **For CM4 with eMMC**: If using eMMC, the image is already on the module. Insert the CM4 into your Raspberry Pad 5 carrier board
 3. Connect any necessary peripherals:
    - Network cable (if using Ethernet) or ensure Wi-Fi is configured
    - USB cable to your printer (Octopus Pro)
    - USB cable for U2C (if using CAN bus)
    - Webcam (optional)
-   - Power supply (ensure it's compatible with Raspberry Pi 5 if using Pi 5)
+   - Power supply (ensure it's compatible with CM4 - 5V/5A, 27W minimum)
 
 ### Step 7: First Boot
-1. Connect the power supply to your Raspberry Pi 5 / CM4
-   - **Note**: Raspberry Pi 5 requires a 5V/5A USB-C power supply (27W minimum)
-   - Ensure your power supply is compatible with Raspberry Pi 5
+1. Connect the power supply to your Raspberry Pad 5 / CM4
+   - **Note**: CM4 requires a 5V/5A USB-C power supply (27W minimum)
+   - Ensure your power supply is compatible with CM4
 2. The first boot may take **3-5 minutes** as the system:
    - Expands the file system
    - Completes initial setup
    - Configures network settings
 3. Wait for the Raspberry Pi to finish booting (LED activity will indicate boot status)
-   - **Raspberry Pi 5**: Green LED indicates power, activity LED shows boot progress
+   - **Raspberry Pad 5**: LED indicators on the board will show power and boot progress
 
 ## Accessing Mainsail
 

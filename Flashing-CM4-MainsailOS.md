@@ -340,7 +340,7 @@ make
 - **Compact form factor** suitable for Voron builds
 - **Supports both eMMC and MicroSD** storage options
 - **USB boot mode** via nRPIBOOT pin for easy flashing
-- **Designed for CM4** with Raspberry Pi 5 compatible specifications
+- **Designed for CM4** with compatible specifications
 
 ### CM4 vs Standard Raspberry Pi
 

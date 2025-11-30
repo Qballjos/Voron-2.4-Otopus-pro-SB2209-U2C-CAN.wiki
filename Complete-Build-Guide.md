@@ -41,18 +41,21 @@ Follow these steps **in order** for a successful setup:
 ### Phase 1: Software Setup
 
 #### Step 1: Install MainsailOS
-**Time: ~30 minutes**
+**Time: ~30-45 minutes**
 
 **Note**: This guide is optimized for **Raspberry Pi 5 with Compute Module 4 (CM4)**. If using a different Raspberry Pi model, the process is similar but may have minor differences.
 
 1. Download and flash MainsailOS to your Raspberry Pi 5 / CM4
-   - For CM4: Flash to eMMC storage (if using eMMC) or MicroSD card
-   - For standard Pi: Flash to MicroSD card
+   - **For CM4 with eMMC**: Flash to eMMC storage using CM4 IO Board or compatible carrier
+   - **For CM4 Lite**: Flash to MicroSD card
+   - **For standard Pi**: Flash to MicroSD card
 2. Configure network settings (Wi-Fi/Ethernet)
 3. Enable SSH access
 4. Complete first boot and updates
 
-📖 **Detailed Guide**: [Mainsail OS Installation](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Mainsail-OS-install)
+📖 **Detailed Guides**:
+- **[Flashing CM4 MainsailOS](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Flashing-CM4-MainsailOS)** - **Use this guide for Raspberry Pi 5 with CM4!**
+- [Mainsail OS Installation](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Mainsail-OS-install) - General guide for standard Raspberry Pi
 
 **Verification**: Access Mainsail web interface at `http://mainsailos.local` or your Pi's IP address
 

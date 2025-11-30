@@ -14,7 +14,8 @@ Welcome to the Voron-2.4-Otopus-pro-SB2209-U2C-CAN wiki!
 
 For detailed information on specific topics, see these individual guides:
 
-1. [install Mainsail](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Mainsail-OS-install)
+1. [Flashing MainsailOS to CM4](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Flashing-CM4-MainsailOS) ⚡ **For Raspberry Pi 5 with CM4!**
+2. [install Mainsail](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Mainsail-OS-install) (Standard Raspberry Pi)
 
 2. [Set new bootscreen](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Voron-Raspberry-Pi-Boot-Screens)
 

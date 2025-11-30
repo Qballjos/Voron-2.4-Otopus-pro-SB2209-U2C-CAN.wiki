@@ -20,6 +20,8 @@ Here I'll be adding all steps to get the config to work but as mentioned this is
 
 8. [Final steps for CAN](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Final-steps-for-CAN)
 
+9. [Backup Best Practices](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Backup-Best-Practices) ⚠️ **Important!**
+
 * [Connection schematics](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Connection-schema)
 
 > the guides available here are a combination of a lot of searching online and I forgot to note the sources if you wish to be mentioned here please contact me

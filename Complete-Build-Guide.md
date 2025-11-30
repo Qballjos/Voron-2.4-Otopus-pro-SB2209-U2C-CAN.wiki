@@ -24,6 +24,7 @@ Before starting, ensure you have:
 ### Software/Tools
 - ✅ Computer with SSH client
 - ✅ Raspberry Pi Imager (latest version)
+- ✅ **Slicer Software**: **OrcaSlicer** or **BambuLab Studio** (recommended for KAMP compatibility)
 - ✅ USB-C cable (for U2C)
 - ✅ USB cable (for Octopus Pro)
 - ✅ CAN bus wires (CANH/CANL)

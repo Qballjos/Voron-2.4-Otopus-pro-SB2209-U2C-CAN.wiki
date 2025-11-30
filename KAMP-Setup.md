@@ -17,7 +17,7 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
 - MainsailOS or compatible Klipper setup
 - **`[exclude_object]` section** must be defined in `printer.cfg` (required for KAMP to work)
 - **`enable_object_processing: True`** must be set in `moonraker.conf` (required for KAMP to detect objects)
-- **Slicer must label objects** in G-code (most modern slicers do this automatically - ensure object labeling is enabled in slicer settings)
+- **Slicer must label objects** in G-code - **OrcaSlicer** and **BambuLab Studio** both support object labeling automatically
 
 ## Installation
 
@@ -104,16 +104,23 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
 
 ### Step 2: Verify Slicer Object Labeling
 
-**⚠️ IMPORTANT**: Your slicer must label objects in the G-code for KAMP to work. Most modern slicers do this automatically, but verify:
+**⚠️ IMPORTANT**: Your slicer must label objects in the G-code for KAMP to work. Both **OrcaSlicer** and **BambuLab Studio** support object labeling automatically.
 
-- **PrusaSlicer/SuperSlicer**: Object labeling is enabled by default
-- **Cura**: May need to enable in settings
-- **OrcaSlicer**: Object labeling is enabled by default
+**OrcaSlicer**:
+- Object labeling is enabled by default
+- No additional configuration needed
+- Works seamlessly with KAMP
+
+**BambuLab Studio**:
+- Object labeling is enabled by default
+- No additional configuration needed
+- Works seamlessly with KAMP
 
 **Verify object labeling**:
-- Open a sliced G-code file in a text editor
-- Search for `EXCLUDE_OBJECT_DEFINE` or `EXCLUDE_OBJECT_START`
-- If you see these commands, object labeling is working
+1. Slice a model with multiple objects in your slicer (OrcaSlicer or BambuLab Studio)
+2. Open the generated G-code file in a text editor
+3. Search for `EXCLUDE_OBJECT_DEFINE` or `EXCLUDE_OBJECT_START`
+4. If you see these commands, object labeling is working correctly
 
 ### Step 3: Include KAMP in printer.cfg
 
@@ -227,11 +234,19 @@ KAMP automatically hooks into the mesh creation process, so you don't need to ma
 
 ### Slicer Configuration
 
-**Important**: Your slicer must label objects in the G-code for KAMP to work. Most modern slicers do this automatically, but verify:
+**Important**: Your slicer must label objects in the G-code for KAMP to work. Both **OrcaSlicer** and **BambuLab Studio** handle this automatically.
 
-- **PrusaSlicer/SuperSlicer**: Object labeling is automatic
-- **Cura**: Enable "Label Objects" in post-processing or use a plugin
-- **OrcaSlicer**: Object labeling is automatic
+**OrcaSlicer**:
+- Object labeling is automatic - no configuration needed
+- Simply slice your models as normal
+- KAMP will automatically detect object boundaries from the G-code
+
+**BambuLab Studio**:
+- Object labeling is automatic - no configuration needed
+- Simply slice your models as normal
+- KAMP will automatically detect object boundaries from the G-code
+
+**Note**: Both slicers generate `EXCLUDE_OBJECT_DEFINE` and `EXCLUDE_OBJECT_START` commands in the G-code, which KAMP uses to determine print areas.
 
 ### Using KAMP
 
@@ -244,8 +259,9 @@ KAMP automatically hooks into the mesh creation process, so you don't need to ma
 
 **Note**: If KAMP doesn't create an adaptive mesh, check that:
 - `[exclude_object]` is in your `printer.cfg`
-- Your slicer is labeling objects
-- Object processing is enabled in Moonraker
+- Your slicer (OrcaSlicer or BambuLab Studio) is labeling objects (should be automatic)
+- Object processing is enabled in Moonraker (`enable_object_processing: True`)
+- You're slicing models with multiple objects or using object exclusion features
 
 ### Manual Commands
 
@@ -293,7 +309,10 @@ variable_detach_macro: 'Dock_Probe'
 
 1. **Check `[exclude_object]` is enabled**: Verify `[exclude_object]` section exists in `printer.cfg`
 2. **Check object processing**: Verify `enable_object_processing: True` in Moonraker `[file_manager]` section
-3. **Check slicer object labeling**: Ensure your slicer is labeling objects in G-code
+3. **Check slicer object labeling**: 
+   - **OrcaSlicer/BambuLab Studio**: Object labeling should be automatic
+   - Verify by opening a sliced G-code file and searching for `EXCLUDE_OBJECT_DEFINE`
+   - If not present, ensure you're slicing models with multiple objects
 4. **Check include path**: Verify KAMP include is in `printer.cfg`
 5. **Check KAMP files exist**: 
    - Update Manager: `ls ~/Klipper-Adaptive-Meshing-Purging/`
@@ -333,10 +352,12 @@ Then restart Klipper: `sudo systemctl restart klipper`
 
 1. **Always enable `[exclude_object]`** in `printer.cfg` - KAMP requires this
 2. **Enable object processing** in Moonraker `[file_manager]` section
-3. **Use Update Manager** for easy updates and maintenance
-4. **Test with small prints first** to verify KAMP is working correctly
-5. **Adjust purge settings** based on your filament and print needs
-6. **Monitor mesh creation** - KAMP should create smaller meshes for smaller prints
+3. **Use recommended slicers**: **OrcaSlicer** or **BambuLab Studio** for best KAMP compatibility
+4. **Use Update Manager** for easy updates and maintenance
+5. **Test with small prints first** to verify KAMP is working correctly
+6. **Adjust purge settings** based on your filament and print needs
+7. **Monitor mesh creation** - KAMP should create smaller meshes for smaller prints
+8. **Slice models with multiple objects** to fully utilize KAMP's adaptive meshing capabilities
 
 ## Additional Resources
 

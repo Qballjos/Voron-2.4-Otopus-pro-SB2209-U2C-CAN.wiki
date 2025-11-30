@@ -59,26 +59,31 @@ make clean
 make
 ```
 
-4. Find your UUID by running this command:
+4. **⚠️ CRITICAL**: After flashing Katapult via USB/DFU, connect the SB2209 via CAN bus (not USB).
+   - Disconnect any USB connection to the SB2209
+   - Connect the SB2209 to your CAN bus network
+   - The CAN network will only work when connected via CAN bus
+
+5. Find your UUID by running this command:
 ```
 sudo service klipper stop
 python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
-5. It should return something like:
+6. It should return something like:
 ```
 "Detected UUID: XXXXXXXXXX, Application: Katapult"
 ```
-6. Record the UUID. This is YOUR uuid and will be used for the next step and in your cfg files.
-7. Now its time to flash klipper via CAN! Run the following command, substituting your uuid:
+7. Record the UUID. This is YOUR uuid and will be used for the next step and in your cfg files.
+8. Now its time to flash klipper via CAN! Run the following command, substituting your uuid:
 ```
 python3 ~/katapult/scripts/flashtool.py -i can0 -u b6d9de35f24f -f ~/klipper/out/klipper.bin
 ```
-8. The Mainboard will be flashed and you should see a message about success, etc. Requery for uuids again via:
+9. The SB2209 will be flashed and you should see a message about success, etc. Requery for uuids again via:
 ```
  python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
-but now, notice how it shows **Klipper** for the application! Yay!
-9. Restart klipper via
+but now, notice how it shows **Klipper** for the application! Yay!
+10. Restart klipper via
 ```
 sudo service klipper start
 ```

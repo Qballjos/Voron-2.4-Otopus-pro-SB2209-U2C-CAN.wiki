@@ -1,7 +1,14 @@
-![](https://github.com/Qballjos/Voron-2.4-Otopus-pro-EBB36-U2C-CAN/blob/39fb8352f6925c986adf9d746c36ef636a235782/U2C-Octopus-SB2209.jpg). 
+![U2C-Octopus-SB2209](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/blob/main/U2C-Octopus-SB2209.jpg)
 
-[Colour connection schema of octopus pro](https://github.com/Qballjos/Voron-2.4-Otopus-pro-EBB36-U2C-CAN/blob/09249ce22c0224db300087591f2afc90e9f384da/octopus%20pro/BIGTREETECH-Octopus-Pro-V1.0-Color-PIN-V3.0.pdf)
+[Colour connection schema of octopus pro](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/blob/main/octopus%20pro/BIGTREETECH-Octopus-Pro-V1.0-Color-PIN-V3.0.pdf)
 
-The Pi will be connected with usb to U2C with a usb a to usb c.
-U2C connects with usb a to usb c to the Octopus Pro.
-U2C connect with Can cable to EBB36 or SB2209.
+## Connection Overview
+
+**⚠️ CRITICAL**: After flashing the Octopus Pro in DFU mode, it **MUST** be connected via CAN bus (not USB).
+
+- The Pi connects to U2C via USB (USB A to USB C cable)
+- **U2C connects to Octopus Pro via CAN bus** (CANH/CANL wires) - **NOT USB**
+- U2C connects to SB2209 via CAN bus (CANH/CANL wires)
+- Ensure proper CAN bus termination (120R resistors at each end)
+
+**Note**: The Octopus Pro should NOT be connected via USB after initial firmware flash. USB connection will prevent the CAN network from working.

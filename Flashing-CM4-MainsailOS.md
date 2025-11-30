@@ -1,18 +1,19 @@
-# Flashing MainsailOS to Raspberry Pi 5 with CM4
+# Flashing MainsailOS to BigTreeTech Raspberry Pad 5 with CM4
 
-This guide covers how to flash MainsailOS to a **Raspberry Pi 5 with Compute Module 4 (CM4)**. This guide is optimized for **Raspberry Pad 5** and other CM4 carrier boards. The CM4 can use either eMMC storage or a MicroSD card.
+This guide covers how to flash MainsailOS to a **BigTreeTech Raspberry Pad 5** with **Compute Module 4 (CM4)**. The Raspberry Pad 5 is a CM4 carrier board designed by BigTreeTech. The CM4 can use either eMMC storage or a MicroSD card.
+
+> **Note**: This guide is specifically optimized for the **BigTreeTech Raspberry Pad 5** carrier board. If you're using a different CM4 carrier board, the process may vary slightly.
 
 ## 📋 Prerequisites
 
 ### Hardware
-- ✅ Raspberry Pi 5 with CM4 carrier board
+- ✅ **BigTreeTech Raspberry Pad 5** - CM4 carrier board
 - ✅ Compute Module 4 (CM4) - with or without eMMC
-- ✅ CM4 flashing tool/adapter (if using eMMC)
-  - Official Raspberry Pi CM4 IO Board
-  - Or compatible CM4 carrier board with USB boot support
 - ✅ MicroSD card (32GB+ recommended, Class A1 or better) - if not using eMMC
-- ✅ USB-C cable (for power and/or data)
+- ✅ USB cable (for connecting to computer during flashing)
+- ✅ USB-C power supply (5V/5A, 27W minimum) - for Raspberry Pi 5
 - ✅ Computer (Windows, macOS, or Linux)
+- ✅ Jumper wire or shorting block (for nRPIBOOT pin)
 
 ### Software
 - ✅ Raspberry Pi Imager (latest version)
@@ -37,41 +38,39 @@ First, determine which type of CM4 you have:
 
 If your CM4 has eMMC storage, this is the recommended method as it's faster and more reliable than MicroSD.
 
-### Step 1: Prepare CM4 for Flashing
+### Step 1: Prepare BigTreeTech Raspberry Pad 5 for Flashing
 
-**For Raspberry Pad 5**:
-1. **Power off** your Raspberry Pad 5
+1. **Power off** your BigTreeTech Raspberry Pad 5 (if it's currently powered on)
+
 2. **Set CM4 to Bootloader Mode**:
-   - Locate the `nRPIBOOT` pin on your Raspberry Pad 5
-   - **Connect this pin to `GND`** to enable bootloader mode
-   - This prevents the CM4 from booting from eMMC and allows it to be recognized as a USB device
+   - Locate the **`nRPIBOOT`** pin header on your Raspberry Pad 5
+   - **Connect the `nRPIBOOT` pin to `GND`** using a jumper wire or shorting block
+   - This enables USB bootloader mode and prevents the CM4 from booting from eMMC
+   - The CM4 will now be recognized as a USB mass storage device when connected to your computer
+   
+   > **Important**: Keep this connection in place during the entire flashing process. Only disconnect it after flashing is complete and you're ready to boot normally.
 
-**For other CM4 carrier boards**:
-1. **Power off** your Raspberry Pi 5 and remove the CM4 from the carrier board
-2. **Insert CM4 into flashing tool**:
-   - Use the official Raspberry Pi CM4 IO Board, or
-   - Use a compatible CM4 carrier board that supports USB boot mode
-3. **Set boot mode**:
-   - On CM4 IO Board: Set the `nRPI_BOOT` jumper to enable USB boot mode
-   - Or follow your carrier board's instructions for USB boot mode
+### Step 2: Connect BigTreeTech Raspberry Pad 5 to Computer
 
-### Step 2: Connect to Computer
-
-**For Raspberry Pad 5**:
 1. **Connect Raspberry Pad 5 to your computer**:
-   - Use a USB cable to connect the Raspberry Pad 5's USB port to your computer
-   - Provide power to the Raspberry Pad 5 to turn it on
-   - The CM4 should appear as a USB mass storage device
-
-**For CM4 IO Board**:
-1. **Connect CM4 IO Board to your computer**:
-   - Use USB-C cable to connect the CM4 IO Board to your computer
-   - The CM4 should appear as a USB mass storage device
+   - Use a **USB cable** to connect the Raspberry Pad 5's USB port to your computer
+   - **Provide power** to the Raspberry Pad 5 (connect USB-C power supply)
+   - The Raspberry Pad 5 should power on
+   - The CM4 should now appear as a USB mass storage device on your computer
 
 2. **Verify connection**:
-   - On Windows: Check Device Manager for "USB Mass Storage Device"
-   - On macOS: Check Disk Utility for the CM4 device
-   - On Linux: Check `lsblk` or `dmesg` for the device
+   - **On Windows**: 
+     - Open Device Manager
+     - Look for "USB Mass Storage Device" or "USB Disk" under "Disk drives"
+     - Or check "This PC" / "My Computer" for a new drive
+   - **On macOS**: 
+     - Open Disk Utility
+     - Look for the CM4 device in the list
+     - It may appear as "USB Mass Storage" or similar
+   - **On Linux**: 
+     - Run `lsblk` to list block devices
+     - Or check `dmesg | tail` for USB device connection messages
+     - Look for a new `/dev/sdX` device
 
 ### Step 3: Flash MainsailOS Using Raspberry Pi Imager
 
@@ -121,20 +120,24 @@ If your CM4 has eMMC storage, this is the recommended method as it's faster and 
 
 ### Step 5: First Boot
 
-1. **Connect power supply** to Raspberry Pi 5:
+1. **Ensure power supply is connected** to BigTreeTech Raspberry Pad 5:
    - Use a 5V/5A USB-C power supply (27W minimum)
-   - Ensure power supply is compatible with Raspberry Pi 5
+   - Ensure power supply is compatible with Raspberry Pi 5 / CM4
+
 2. **Connect peripherals**:
    - Network cable (if using Ethernet) or ensure Wi-Fi is configured
    - USB cable to your printer (Octopus Pro)
    - USB cable for U2C (if using CAN bus)
    - Webcam (optional)
-3. **Power on** the Raspberry Pi 5
+
+3. **Power on** the BigTreeTech Raspberry Pad 5
+
 4. **Wait for first boot** (3-5 minutes):
    - System will expand file system
    - Complete initial setup
    - Configure network settings
-   - LED activity will indicate boot progress
+   - LED activity on the Raspberry Pad 5 will indicate boot progress
+   - You may see activity LEDs or status indicators on the board
 
 ### Step 6: Verify Installation
 
@@ -153,6 +156,8 @@ If your CM4 has eMMC storage, this is the recommended method as it's faster and 
 
 If your CM4 is a Lite version (no eMMC) or you prefer using MicroSD, follow this method.
 
+**Note**: The BigTreeTech Raspberry Pad 5 should have a MicroSD card slot for CM4 Lite modules.
+
 ### Step 1: Prepare MicroSD Card
 
 1. **Insert MicroSD card** into your computer's card reader
@@ -162,18 +167,21 @@ If your CM4 is a Lite version (no eMMC) or you prefer using MicroSD, follow this
 
 Follow the same steps as Method 1, but:
 - **Choose Storage**: Select your **MicroSD card** instead of eMMC
-- All other steps remain the same
+- **No need to set nRPIBOOT pin** - this is only needed for eMMC flashing
+- All other configuration steps remain the same
 
-### Step 3: Insert MicroSD into CM4
+### Step 3: Insert MicroSD into BigTreeTech Raspberry Pad 5
 
 1. **Safely eject** MicroSD card from your computer
-2. **Insert MicroSD card** into the CM4 carrier board's MicroSD slot
-   - **Note**: Some CM4 carrier boards have MicroSD slots
-   - If your carrier board doesn't have a MicroSD slot, you'll need to use eMMC or a different carrier board
+2. **Insert MicroSD card** into the MicroSD slot on the BigTreeTech Raspberry Pad 5
+   - Locate the MicroSD card slot on the Raspberry Pad 5
+   - Insert the card with the contacts facing down (toward the board)
 
 ### Step 4: Boot and Verify
 
-Follow the same boot and verification steps as Method 1.
+1. **Connect power supply** to Raspberry Pad 5
+2. **Power on** and wait for first boot (3-5 minutes)
+3. Follow the same verification steps as Method 1
 
 ---
 
@@ -244,14 +252,20 @@ make
 
 ### CM4 Not Detected in USB Boot Mode
 
-**Symptoms**: CM4 doesn't appear as USB device
+**Symptoms**: CM4 doesn't appear as USB device on BigTreeTech Raspberry Pad 5
 
 **Solutions**:
-1. **Check boot mode jumper**: Ensure `nRPI_BOOT` is set correctly
-2. **Try different USB port**: Use a USB 2.0 port if available
-3. **Check USB cable**: Use a data-capable USB-C cable (not charge-only)
-4. **Verify CM4 IO Board**: Ensure it's properly connected and powered
-5. **Check drivers**: On Windows, you may need to install drivers
+1. **Check nRPIBOOT connection**: Ensure `nRPIBOOT` pin is properly connected to `GND`
+   - Verify the jumper wire or shorting block is making good contact
+   - Try removing and reconnecting it
+2. **Check power**: Ensure Raspberry Pad 5 is receiving power (USB-C power supply connected)
+3. **Try different USB port**: 
+   - Use a USB 2.0 port on your computer if available
+   - Try a different USB port on the Raspberry Pad 5
+4. **Check USB cable**: Use a data-capable USB cable (not charge-only)
+5. **Verify CM4 is properly seated**: Ensure the CM4 module is correctly inserted in the Raspberry Pad 5
+6. **Check drivers**: On Windows, you may need to install USB drivers
+7. **Try power cycling**: Disconnect power, wait 10 seconds, reconnect power with nRPIBOOT still connected to GND
 
 ### Flashing Fails or Hangs
 
@@ -266,14 +280,19 @@ make
 
 ### CM4 Won't Boot After Flashing
 
-**Symptoms**: CM4 doesn't boot, no LED activity
+**Symptoms**: BigTreeTech Raspberry Pad 5 doesn't boot, no LED activity
 
 **Solutions**:
-1. **Verify boot mode**: Remove any boot jumpers after flashing
-2. **Check power supply**: Raspberry Pi 5 needs 5V/5A (27W minimum)
-3. **Verify CM4 insertion**: Ensure CM4 is properly seated in carrier board
-4. **Check for shorts**: Inspect carrier board for any issues
-5. **Try re-flashing**: The image may not have flashed correctly
+1. **Verify nRPIBOOT is disconnected**: Ensure the `nRPIBOOT` pin is **NOT** connected to `GND` after flashing
+   - This is the most common issue - the board won't boot if nRPIBOOT is still shorted to GND
+2. **Check power supply**: Raspberry Pi 5 / CM4 needs 5V/5A USB-C power supply (27W minimum)
+3. **Verify CM4 insertion**: Ensure CM4 is properly seated in the Raspberry Pad 5
+4. **Check for shorts**: Inspect Raspberry Pad 5 for any issues or loose connections
+5. **Try re-flashing**: The image may not have flashed correctly - repeat the flashing process
+6. **Check eMMC/MicroSD**: 
+   - If using eMMC: Verify eMMC is working
+   - If using MicroSD: Try a different MicroSD card
+7. **Check LEDs**: Look for any error indicators on the Raspberry Pad 5
 
 ### Can't Access Mainsail After Boot
 
@@ -300,18 +319,27 @@ make
 
 ## 📝 Additional Notes
 
+### BigTreeTech Raspberry Pad 5 Features
+
+- **CM4 carrier board** designed specifically for 3D printer applications
+- **Compact form factor** suitable for Voron builds
+- **Supports both eMMC and MicroSD** storage options
+- **USB boot mode** via nRPIBOOT pin for easy flashing
+- **Compatible with Raspberry Pi 5** specifications
+
 ### CM4 vs Standard Raspberry Pi
 
 - **CM4 advantages**:
   - Faster eMMC storage (if using eMMC)
   - More compact form factor
-  - Better for embedded applications
+  - Better for embedded applications like 3D printers
   - Can use eMMC or MicroSD
+  - Integrated into carrier board (no separate Pi needed)
 
 - **CM4 considerations**:
-  - Requires carrier board
-  - Flashing process is different
-  - May need special tools for eMMC flashing
+  - Requires carrier board (like Raspberry Pad 5)
+  - Flashing process is different (requires nRPIBOOT pin)
+  - May need to remove CM4 for some operations
 
 ### Power Requirements
 
@@ -332,6 +360,7 @@ make
 - [Mainsail OS Installation](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Mainsail-OS-install) - General MainsailOS installation
 - [Complete Build Guide](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Complete-Build-Guide) - Full setup walkthrough
 - [Raspberry Pi CM4 Documentation](https://www.raspberrypi.com/documentation/computers/compute-module.html) - Official CM4 documentation
+- [BigTreeTech Raspberry Pad 5](https://github.com/bigtreetech) - BigTreeTech GitHub (check for latest documentation)
 
 ---
 

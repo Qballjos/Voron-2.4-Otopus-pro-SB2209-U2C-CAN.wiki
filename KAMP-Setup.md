@@ -503,11 +503,13 @@ Then restart Klipper: `sudo systemctl restart klipper`
 1. **Always enable `[exclude_object]`** in `printer.cfg` - KAMP requires this
 2. **Enable object processing** in Moonraker `[file_manager]` section
 3. **Use recommended slicers**: **OrcaSlicer** or **BambuLab Studio** for best KAMP compatibility
-4. **Use Update Manager** for easy updates and maintenance
-5. **Test with small prints first** to verify KAMP is working correctly
-6. **Adjust purge settings** based on your filament and print needs
-7. **Monitor mesh creation** - KAMP should create smaller meshes for smaller prints
-8. **Slice models with multiple objects** to fully utilize KAMP's adaptive meshing capabilities
+4. **Enable firmware retraction** in both slicer and `printer.cfg` - Recommended for CAN bus toolheads and KAMP purge macros
+5. **Use Update Manager** for easy updates and maintenance
+6. **Test with small prints first** to verify KAMP is working correctly
+7. **Adjust purge settings** based on your filament and print needs
+8. **Monitor mesh creation** - KAMP should create smaller meshes for smaller prints
+9. **Slice models with multiple objects** to fully utilize KAMP's adaptive meshing capabilities
+10. **Calibrate retraction settings** for your specific filament types
 
 ## Additional Resources
 

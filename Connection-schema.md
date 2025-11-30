@@ -4,11 +4,15 @@
 
 ## Connection Overview
 
-**⚠️ CRITICAL**: After flashing the Octopus Pro in DFU mode, it **MUST** be connected via CAN bus (not USB).
-
+**This setup uses a Hybrid approach:**
 - The Pi connects to U2C via USB (USB A to USB C cable)
-- **U2C connects to Octopus Pro via CAN bus** (CANH/CANL wires) - **NOT USB**
-- U2C connects to SB2209 via CAN bus (CANH/CANL wires)
-- Ensure proper CAN bus termination (120R resistors at each end)
+- **The Pi connects to Octopus Pro via USB** (USB A to USB C cable) - for mainboard communication
+- U2C connects to SB2209 via CAN bus (CANH/CANL wires) - for toolhead communication
+- Ensure proper CAN bus termination (120R resistors at each end of the CAN bus)
 
-**Note**: The Octopus Pro should NOT be connected via USB after initial firmware flash. USB connection will prevent the CAN network from working.
+**Connection Summary:**
+- **Octopus Pro**: USB connection to Raspberry Pi (mainboard)
+- **SB2209**: CAN bus connection via U2C (toolhead)
+- **U2C**: USB-to-CAN bridge for the toolhead only
+
+**Note**: This hybrid setup uses USB for the mainboard and CAN bus only for the toolhead. This is simpler and works well for most setups.

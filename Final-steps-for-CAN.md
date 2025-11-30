@@ -8,23 +8,15 @@ You will need to add some settings to your printer.cfg in order for Klipper (on 
 
 If you are running a dedicated USB Can adapter (like a U2C) then you don't need to do anything for this device, it won't be used/seen in the printer.cfg.
 
-## Two Configuration Options:
+## Configuration for Hybrid Setup (Current Setup)
 
-### Option A: Full CAN Bus Setup (USB-CAN-Bridge)
-If you configured the Octopus Pro as a USB-CAN-Bridge and connected it via CAN bus (as described in the flashing guide), then you need to set your main [mcu] section to use the UUID of your mainboard.
+**This repository uses a Hybrid setup:**
+- **Octopus Pro**: USB serial connection (mainboard)
+- **SB2209**: CAN bus connection (toolhead)
 
-![image](https://github.com/Esoterical/voron_canbus/assets/124253477/11040725-aa0f-4f98-bb8d-df4420320096)
+### Mainboard Configuration (Octopus Pro)
 
-Note that the mainboard **must** be simply called [mcu]. And also note that there is no `restart_method` or anything else in this section, just the `canbus_uuid`.
-
-**Example:**
-```
-[mcu]
-canbus_uuid: YOUR_OCTOPUS_PRO_UUID_HERE
-```
-
-### Option B: Hybrid Setup (USB Serial + CAN)
-If you're using the Octopus Pro via USB serial connection (not as USB-CAN-Bridge), then your main [mcu] section should use the serial path:
+Your main `[mcu]` section should use the USB serial path:
 
 **Example:**
 ```
@@ -33,14 +25,38 @@ serial: /dev/serial/by-id/usb-Klipper_stm32f446xx_XXXXXXXX-if00
 restart_method: command
 ```
 
-**Note**: The current `backup/printer.cfg` in this repository uses Option B (hybrid setup). If you followed the wiki instructions for USB-CAN-Bridge, you should use Option A.
+Find your serial path by running: `ls -l /dev/serial/by-id/`
 
-For your toolhead, you will need to add a new mcu section but as this is a [“extra” mcu](https://www.klipper3d.org/Config_Reference.html#mcu-my_extra_mcu) you need to give it a name. The name is arbitrary, but keeping it similar to what the manufacturer uses in their sample config files makes it easier later.
+### Toolhead Configuration (SB2209)
 
-eg. if I called my board “EBBCan”, then I would have the [mcu EBBCan] section with the UUID of my toolhead (that you found in by flashing your toolhead)
+For your toolhead, you will need to add a new mcu section. Since this is an ["extra" mcu](https://www.klipper3d.org/Config_Reference.html#mcu-my_extra_mcu), you need to give it a name. The name is arbitrary, but keeping it similar to what the manufacturer uses in their sample config files makes it easier later.
 
-![image](https://github.com/Esoterical/voron_canbus/assets/124253477/4f3d2478-490b-41d9-8ee1-322d4a7f8117)
+1. Find your SB2209 UUID by running:
+```
+~/klippy-env/bin/python ~/klipper/scripts/canbus_query.py can0
+```
 
-If you have completed the above and have the canbus uuid of your CAN device in your printer.cfg, then everything else is just a case of setting up the required pins with the toolhead MCU name prefixed to the pin name.
+2. Update the `[mcu EBBCan]` section in `SB2209.cfg` (or create it in `printer.cfg`) with your UUID:
 
-Most toolheads will have a sample.cfg on their github, so it’s usually a simple case of copy-pasting the required information from the sample into your own printer.cfg.
+**Example:**
+```
+[mcu EBBCan]
+canbus_uuid: a863bc1811c2
+```
+
+3. All pins for the toolhead should be prefixed with the MCU name (e.g., `EBBCan: PD0` for the extruder step pin).
+
+Most toolheads will have a sample.cfg on their github, so it's usually a simple case of copy-pasting the required information from the sample into your own printer.cfg.
+
+---
+
+## Alternative: Full CAN Bus Setup
+
+If you configured the Octopus Pro as a USB-CAN-Bridge (full CAN setup), then your main `[mcu]` section should use:
+
+```
+[mcu]
+canbus_uuid: YOUR_OCTOPUS_PRO_UUID_HERE
+```
+
+Note that the mainboard **must** be simply called `[mcu]`. And also note that there is no `restart_method` or anything else in this section, just the `canbus_uuid`.

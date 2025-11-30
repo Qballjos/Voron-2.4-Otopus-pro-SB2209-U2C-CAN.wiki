@@ -51,11 +51,19 @@ sudo dfu-util -a 0 -D ~/katapult/out/katapult.bin --dfuse-address 0x08000000:for
 
 # Flash Klipper
 
+**Note**: This setup uses USB serial for the Octopus Pro (not USB-CAN-Bridge). The toolhead (SB2209) uses CAN bus.
+
 1. Change directories into the klipper directory via `cd ~/klipper`
 2. type `make menuconfig` and adjust things so it looks like the screenshot below
-## Klipper USB-CAN-Bridge Config
+## Klipper USB Serial Config (for Hybrid Setup)
 
-[![221378034-ac82a51e-6ba7-4288-8186-91a6733dbd2f.png](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/scaled-1680-/221378034-ac82a51e-6ba7-4288-8186-91a6733dbd2f.png)](https://wiki.josvisserict.nl/uploads/images/gallery/2024-03/221378034-ac82a51e-6ba7-4288-8186-91a6733dbd2f.png)
+**For this hybrid setup, configure:**
+- Micro-controller: `STM32F446`
+- Bootloader offset: `32KiB bootloader`
+- Clock Reference: `12 MHz crystal` (enable "extra low-level configuration options")
+- Communication interface: `USB (on PA11/PA12)`
+
+**Note**: If you want full CAN bus setup (USB-CAN-Bridge), use the USB-CAN-Bridge config instead.
 
 3. Exit, saving the changes, then build klipper by typing
 ```
@@ -63,32 +71,41 @@ make clean
 make
 ```
 
-4. **⚠️ CRITICAL STEP**: After flashing the Octopus Pro in DFU mode, you **MUST** connect it via CAN bus (not USB). 
-   - Disconnect any USB connection to the Octopus Pro
-   - Connect the Octopus Pro to your CAN bus network (via U2C or directly)
-   - The CAN network will **ONLY** work when connected via CAN bus after initial flash
-   - This is the most common mistake - USB connection will prevent CAN bus from working
+4. **Connection**: After flashing, connect the Octopus Pro via **USB** to your Raspberry Pi
+   - This hybrid setup uses USB for the mainboard
+   - The SB2209 toolhead will use CAN bus (configured separately)
 
-5. Find your UUID by running this command:
+5. Find your serial path by running:
+```
+ls -l /dev/serial/by-id/
+```
+Look for a device like: `usb-Klipper_stm32f446xx_XXXXXXXX-if00`
+
+6. **Update your `printer.cfg`**:
+   - In the `[mcu]` section, set the `serial:` path to the one you found above
+   - Example: `serial: /dev/serial/by-id/usb-Klipper_stm32f446xx_XXXXXXXX-if00`
+   - Keep `restart_method: command`
+
+7. Restart klipper via
+```
+sudo service klipper start
+```
+
+---
+
+## Alternative: USB-CAN-Bridge Setup (Full CAN Bus)
+
+If you prefer to use CAN bus for the Octopus Pro as well (full CAN setup), you would:
+
+1. Configure as USB-CAN-Bridge in menuconfig (instead of USB)
+2. Flash Katapult first (as shown above)
+3. Connect via CAN bus after flashing (not USB)
+4. Find your UUID by running:
 ```
 sudo service klipper stop
 python3 ~/katapult/scripts/flashtool.py -i can0 -q
 ```
-6. It should return something like:
-```
-"Detected UUID: XXXXXXXXXX, Application: Katapult"
-```
-7. Record the UUID. This is YOUR uuid and will be used for the next step and in your cfg files.
-8. Now its time to flash klipper via CAN! Run the following command, substituting your uuid:
-```
-python3 ~/katapult/scripts/flashtool.py -i can0 -u b6d9de35f24f -f ~/klipper/out/klipper.bin
-```
-9. The Mainboard will be flashed and you should see a message about success, etc. Requery for uuids again via:
-```
- python3 ~/katapult/scripts/flashtool.py -i can0 -q
-```
-but now, notice how it shows **Klipper** for the application! Yay!
-10. Restart klipper via
-```
-sudo service klipper start
-```
+5. Flash Klipper via CAN using the UUID
+6. Update `printer.cfg` to use `canbus_uuid:` instead of `serial:`
+
+**Note**: The current configuration files in this repository use the hybrid setup (USB for mainboard, CAN for toolhead).

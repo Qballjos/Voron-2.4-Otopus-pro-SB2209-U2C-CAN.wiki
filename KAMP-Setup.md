@@ -134,7 +134,17 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
      ```
    - KAMP will automatically create the adaptive mesh when `PRINT_START` is called
 
-4. **G-code Thumbnails (Optional - for KlipperScreen)**:
+4. **Firmware Retraction (Recommended)**:
+   - Go to `Printer Settings` → `Machine` (or `Advanced`)
+   - Enable **Firmware Retraction** (`use_firmware_retraction: true`)
+   - This allows Klipper to handle retraction using G10/G11 commands
+   - **Benefits**:
+     - More consistent retraction behavior
+     - Better performance with CAN bus toolheads (like SB2209)
+     - KAMP purge macros will use firmware retraction if available
+   - **Note**: You must also configure `[firmware_retraction]` in your `printer.cfg` (see below)
+
+5. **G-code Thumbnails (Optional - for KlipperScreen)**:
    - Go to `Printer Settings` → `Advanced`
    - Enable **G-code thumbnails**
    - Set thumbnail sizes:
@@ -142,7 +152,7 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
      - Small: 32x32 pixels (for list view)
    - This allows KlipperScreen to display print previews
 
-5. **Network/Device Connection (Optional)**:
+6. **Network/Device Connection (Optional)**:
    - Go to `Settings` → `Devices/Network`
    - Add a new host:
      - Host type: **Octo/Klipper**
@@ -174,14 +184,24 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
      PRINT_START EXTRUDER_TEMP=[first_layer_temperature] BED_TEMP=[first_layer_bed_temperature]
      ```
 
-4. **G-code Thumbnails (Optional - for KlipperScreen)**:
+4. **Firmware Retraction (Recommended)**:
+   - Go to `Printer Settings` → `Machine` (or `Advanced`)
+   - Enable **Firmware Retraction** (`use_firmware_retraction: true`)
+   - This allows Klipper to handle retraction using G10/G11 commands
+   - **Benefits**:
+     - More consistent retraction behavior
+     - Better performance with CAN bus toolheads (like SB2209)
+     - KAMP purge macros will use firmware retraction if available
+   - **Note**: You must also configure `[firmware_retraction]` in your `printer.cfg` (see below)
+
+5. **G-code Thumbnails (Optional - for KlipperScreen)**:
    - Go to `Printer Settings` → `Firmware` (or `Advanced`)
    - Enable **G-code thumbnails**
    - Set thumbnail sizes:
      - Large: 300x300 pixels
      - Small: 32x32 pixels
 
-5. **Network/Device Connection (Optional)**:
+6. **Network/Device Connection (Optional)**:
    - Go to `Device` tab
    - Add your printer by entering its IP address
    - Test the connection
@@ -206,7 +226,53 @@ EXCLUDE_OBJECT_START NAME=object1
 EXCLUDE_OBJECT_END NAME=object1
 ```
 
-### Step 3: Include KAMP in printer.cfg
+### Step 3: Configure Firmware Retraction in Klipper (Recommended)
+
+**⚠️ IMPORTANT**: If you enabled firmware retraction in your slicer, you must also configure it in your `printer.cfg`. This is especially recommended for CAN bus toolheads like the SB2209.
+
+1. **Edit your `printer.cfg`**:
+   ```bash
+   nano ~/printer_data/config/printer.cfg
+   ```
+
+2. **Add or verify the `[firmware_retraction]` section**:
+   ```ini
+   [firmware_retraction]
+   retract_length: 0.5
+   # The length of filament (in mm) to retract when G10 is activated,
+   # and to unretract when G11 is activated
+   retract_speed: 20
+   # The speed of retraction, in mm/s
+   unretract_extra_length: 0
+   # The length of additional filament (in mm) to push when
+   # unretracting
+   unretract_speed: 10
+   # The speed of unretraction, in mm/s
+   ```
+
+3. **Adjust values for your setup**:
+   - **`retract_length`**: Start with 0.5mm for direct drive (Voron 2.4), adjust based on testing
+   - **`retract_speed`**: 20-35 mm/s is typical, adjust based on your extruder
+   - **`unretract_speed`**: Usually slower than retract speed (10-25 mm/s)
+   - **`unretract_extra_length`**: Usually 0, but can be adjusted if needed
+
+4. **Save and restart Klipper**:
+   ```bash
+   sudo systemctl restart klipper
+   ```
+
+**Benefits of Firmware Retraction**:
+- More consistent retraction behavior across different prints
+- Better performance with CAN bus toolheads (SB2209)
+- KAMP purge macros automatically use firmware retraction if available
+- Centralized retraction control in firmware
+
+**Calibration**:
+- Use retraction calibration tests to find optimal values
+- OrcaSlicer includes retraction calibration tools
+- Test with your specific filament types
+
+### Step 4: Include KAMP in printer.cfg
 
 1. **Edit your `printer.cfg`** (if not already open):
    ```bash
@@ -233,7 +299,7 @@ EXCLUDE_OBJECT_END NAME=object1
    sudo systemctl restart klipper
    ```
 
-### Step 4: Configure KAMP Settings
+### Step 5: Configure KAMP Settings
 
 1. **Edit KAMP Settings file**:
    
@@ -277,7 +343,7 @@ EXCLUDE_OBJECT_END NAME=object1
    variable_detach_macro: 'Dock_Probe'    # Your detach macro name
    ```
 
-### Step 5: Enable KAMP Features
+### Step 6: Enable KAMP Features
 
 In `KAMP_Settings.cfg`, you can enable/disable specific features by including/excluding config files:
 
@@ -297,7 +363,7 @@ In `KAMP_Settings.cfg`, you can enable/disable specific features by including/ex
 
 **Note**: You typically want either `Line_Purge.cfg` OR `Voron_Purge.cfg`, not both.
 
-### Step 6: Update Your Macros (Optional)
+### Step 7: Update Your Macros (Optional)
 
 KAMP works with your existing `PRINT_START` macro. Make sure your `PRINT_START` macro calls the KAMP meshing:
 

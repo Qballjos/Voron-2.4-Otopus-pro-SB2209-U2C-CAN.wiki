@@ -15,23 +15,23 @@ Welcome to the Voron-2.4-Otopus-pro-SB2209-U2C-CAN wiki!
 For detailed information on specific topics, see these individual guides:
 
 1. [Flashing MainsailOS to CM4](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Flashing-CM4-MainsailOS) ⚡ **For BigTreeTech Raspberry Pad 5 with CM4!**
-2. [install Mainsail](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Mainsail-OS-install) (Standard Raspberry Pi)
+2. [Install Mainsail](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Mainsail-OS-install) (Standard Raspberry Pi)
 
-2. [Set new bootscreen](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Voron-Raspberry-Pi-Boot-Screens)
+3. [Set new bootscreen](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Voron-Raspberry-Pi-Boot-Screens)
 
-3. [Setup CAN network](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Setup-CAN-network)
+4. [Setup CAN network](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Setup-CAN-network)
 
-4. [Install Katapult](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Install-Katapult)
+5. [Install Katapult](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Install-Katapult)
 
-5. [Update U2C Firmware](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/U2C-Firmware-update)
+6. [Update U2C Firmware](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/U2C-Firmware-update)
 
-6. [Octopus Pro Firmware](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Flashing-Octopus-Pro)
+7. [Octopus Pro Firmware](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Flashing-Octopus-Pro)
 
-7. [SB2209 Firmware](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Firmware-SB2209)
+8. [SB2209 Firmware](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Firmware-SB2209)
 
-8. [Final steps for CAN](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Final-steps-for-CAN)
+9. [Final steps for CAN](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Final-steps-for-CAN)
 
-9. [Backup Best Practices](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Backup-Best-Practices) ⚠️ **Important!**
+10. [Backup Best Practices](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Backup-Best-Practices) ⚠️ **Important!**
 
 * [Connection schematics](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Connection-schema)
 

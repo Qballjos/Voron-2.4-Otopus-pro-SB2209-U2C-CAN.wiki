@@ -47,10 +47,18 @@ This guide will help you set up a custom boot screen for your Voron printer's Ra
 
 Start by removing all the default screens and Raspberry images, and disable all bootup messages.
 
-### 2.1: Edit /boot/config.txt
+### 2.1: Edit Boot Configuration File
+
+**Note**: On newer Raspberry Pi systems (October 2023 and later), the boot configuration path has changed from `/boot/` to `/boot/firmware/`. Check which path exists on your system.
 
 Edit the boot configuration to remove the color test/rainbow screen:
 
+**For newer systems (October 2023+)**:
+```bash
+sudo nano /boot/firmware/config.txt
+```
+
+**For older systems**:
 ```bash
 sudo nano /boot/config.txt
 ```
@@ -63,10 +71,16 @@ disable_splash=1
 
 Press `Ctrl+X`, then `Y` to save, and `Enter` to exit.
 
-### 2.2: Edit /boot/cmdline.txt
+### 2.2: Edit Command Line Parameters
 
 Edit the command line parameters to hide boot messages:
 
+**For newer systems (October 2023+)**:
+```bash
+sudo nano /boot/firmware/cmdline.txt
+```
+
+**For older systems**:
 ```bash
 sudo nano /boot/cmdline.txt
 ```
@@ -230,8 +244,10 @@ After rebooting, you should see your custom boot screen image during the boot pr
 
 ### Still seeing boot messages
 
-1. **Verify `/boot/cmdline.txt` is a single line** - All parameters must be on one line
-2. **Check that `disable_splash=1` is in `/boot/config.txt`**
+1. **Verify command line file is a single line** - All parameters must be on one line
+   - Check `/boot/firmware/cmdline.txt` (newer systems) or `/boot/cmdline.txt` (older systems)
+2. **Check that `disable_splash=1` is in the config file**
+   - Check `/boot/firmware/config.txt` (newer systems) or `/boot/config.txt` (older systems)
 3. **Reboot again** - Sometimes changes need a full reboot to take effect
 
 ## Additional Resources

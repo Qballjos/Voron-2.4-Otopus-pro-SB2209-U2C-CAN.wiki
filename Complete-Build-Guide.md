@@ -2,6 +2,8 @@
 
 This is a comprehensive guide to build and configure your **Voron 2.4 R2 300mm** with **Octopus Pro**, **EBB SB2209**, and **U2C** using the hybrid CAN bus setup.
 
+> **Note**: This guide is current as of 2025. MainsailOS v2.1.0+ includes preconfigured CANBUS support, which may simplify some steps. Always check for the latest software versions.
+
 ## 📋 Prerequisites
 
 Before starting, ensure you have:

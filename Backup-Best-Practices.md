@@ -54,8 +54,8 @@ Regular backups are essential to protect your Klipper configuration and prevent 
    - Python scripts for custom functionality
 
 3. **System Configuration**
-   - `/boot/config.txt` - Raspberry Pi boot configuration
-   - `/boot/cmdline.txt` - Kernel command line parameters
+   - `/boot/firmware/config.txt` or `/boot/config.txt` - Raspberry Pi boot configuration (path depends on system version)
+   - `/boot/firmware/cmdline.txt` or `/boot/cmdline.txt` - Kernel command line parameters (path depends on system version)
    - Custom boot screen images
 
 4. **Calibration Data**

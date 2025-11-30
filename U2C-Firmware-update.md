@@ -12,7 +12,7 @@ The header for the 120R termination resistor is circled in purple:
 
 # Firmware Update
 
-The U2C came stock with bad firmware that would cause flashing problems down the line. This was mainly back in early 2023 so if you have purchased a board _recently_ this may not be an issue, but flashing the fixed firmware is recommended and very simple to do.
+The U2C came stock with bad firmware that would cause flashing problems down the line. While newer boards may come with the fixed firmware, flashing the updated firmware is recommended and very simple to do. This ensures you have the latest version with all bug fixes.
 
 (You can read about the original error at https://github.com/Arksine/katapult/issues/44)
 

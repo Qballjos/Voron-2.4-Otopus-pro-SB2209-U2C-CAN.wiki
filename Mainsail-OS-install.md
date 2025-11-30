@@ -1,5 +1,7 @@
 # MainsailOS Installation Guide
 
+> **Note**: MainsailOS v2.1.0 (released August 2025) includes preconfigured CANBUS support and Wi-Fi enabled by default. This guide applies to all versions, but newer versions may have additional features enabled out of the box.
+
 ## Preparation
 
 ### Requirements

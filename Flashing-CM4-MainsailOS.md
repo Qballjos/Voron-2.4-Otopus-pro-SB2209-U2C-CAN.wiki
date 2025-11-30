@@ -13,7 +13,7 @@ This guide covers how to flash MainsailOS to a **BigTreeTech Raspberry Pad 5** w
 - ✅ USB cable (for connecting to computer during flashing)
 - ✅ USB-C power supply (5V/5A, 27W minimum) - for Raspberry Pi 5
 - ✅ Computer (Windows, macOS, or Linux)
-- ✅ Jumper wire or shorting block (for nRPIBOOT pin)
+- ✅ Access to USBOTG and BOOT switches on Raspberry Pad 5 (or jumper wire if using nRPIBOOT pin method)
 
 ### Software
 - ✅ Raspberry Pi Imager (latest version)
@@ -43,12 +43,16 @@ If your CM4 has eMMC storage, this is the recommended method as it's faster and 
 1. **Power off** your BigTreeTech Raspberry Pad 5 (if it's currently powered on)
 
 2. **Set CM4 to Bootloader Mode**:
-   - Locate the **`nRPIBOOT`** pin header on your Raspberry Pad 5
-   - **Connect the `nRPIBOOT` pin to `GND`** using a jumper wire or shorting block
+   - Locate the **`USBOTG`** and **`BOOT`** switches on your Raspberry Pad 5
+   - **Set both switches to the `ON` position**:
+     - `USBOTG` switch → **ON**
+     - `BOOT` switch → **ON**
    - This enables USB bootloader mode and prevents the CM4 from booting from eMMC
    - The CM4 will now be recognized as a USB mass storage device when connected to your computer
    
-   > **Important**: Keep this connection in place during the entire flashing process. Only disconnect it after flashing is complete and you're ready to boot normally.
+   > **Important**: Keep both switches in the ON position during the entire flashing process. Only switch them back to OFF after flashing is complete and you're ready to boot normally.
+   
+   > **Alternative Method**: Some Raspberry Pad 5 boards may have an `nRPIBOOT` pin instead. If you see an `nRPIBOOT` pin header, connect it to `GND` using a jumper wire or shorting block.
 
 ### Step 2: Connect BigTreeTech Raspberry Pad 5 to Computer
 
@@ -255,17 +259,19 @@ make
 **Symptoms**: CM4 doesn't appear as USB device on BigTreeTech Raspberry Pad 5
 
 **Solutions**:
-1. **Check nRPIBOOT connection**: Ensure `nRPIBOOT` pin is properly connected to `GND`
-   - Verify the jumper wire or shorting block is making good contact
-   - Try removing and reconnecting it
+1. **Check switch positions**: Ensure both `USBOTG` and `BOOT` switches are set to **ON**
+   - Verify both switches are in the correct position
+   - Try toggling them off and on again
+   - If your board has `nRPIBOOT` pin instead, ensure it's connected to `GND`
 2. **Check power**: Ensure Raspberry Pad 5 is receiving power (USB-C power supply connected)
 3. **Try different USB port**: 
    - Use a USB 2.0 port on your computer if available
-   - Try a different USB port on the Raspberry Pad 5
-4. **Check USB cable**: Use a data-capable USB cable (not charge-only)
+   - Try the USB-C port on the Raspberry Pad 5 (if using USBOTG)
+4. **Check USB cable**: Use a data-capable USB-C cable (not charge-only)
 5. **Verify CM4 is properly seated**: Ensure the CM4 module is correctly inserted in the Raspberry Pad 5
 6. **Check drivers**: On Windows, you may need to install USB drivers
-7. **Try power cycling**: Disconnect power, wait 10 seconds, reconnect power with nRPIBOOT still connected to GND
+7. **Try power cycling**: Disconnect power, wait 10 seconds, reconnect power with switches still ON
+8. **Use rpiboot utility**: If direct USB connection doesn't work, try using the `rpiboot` utility (see Method 3)
 
 ### Flashing Fails or Hangs
 
@@ -283,8 +289,9 @@ make
 **Symptoms**: BigTreeTech Raspberry Pad 5 doesn't boot, no LED activity
 
 **Solutions**:
-1. **Verify nRPIBOOT is disconnected**: Ensure the `nRPIBOOT` pin is **NOT** connected to `GND` after flashing
-   - This is the most common issue - the board won't boot if nRPIBOOT is still shorted to GND
+1. **Verify switches are OFF**: Ensure both `USBOTG` and `BOOT` switches are set to **OFF** after flashing
+   - This is the most common issue - the board won't boot if these switches are still ON
+   - If using `nRPIBOOT` pin method, ensure it's disconnected from `GND`
 2. **Check power supply**: Raspberry Pi 5 / CM4 needs 5V/5A USB-C power supply (27W minimum)
 3. **Verify CM4 insertion**: Ensure CM4 is properly seated in the Raspberry Pad 5
 4. **Check for shorts**: Inspect Raspberry Pad 5 for any issues or loose connections
@@ -293,6 +300,7 @@ make
    - If using eMMC: Verify eMMC is working
    - If using MicroSD: Try a different MicroSD card
 7. **Check LEDs**: Look for any error indicators on the Raspberry Pad 5
+8. **Verify switch positions**: Double-check that both switches are in the OFF position
 
 ### Can't Access Mainsail After Boot
 

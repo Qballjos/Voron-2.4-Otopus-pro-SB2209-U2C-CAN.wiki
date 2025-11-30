@@ -3,10 +3,14 @@
 ## Preparation
 
 ### Requirements
-- **Raspberry Pi**: Model 3B+, 4B, or newer (recommended: 4B with 4GB+ RAM)
-- **SD Card**: High-quality microSD card (Class A1 or better, 16GB minimum, 32GB+ recommended)
+- **Raspberry Pi**: 
+  - **Recommended**: Raspberry Pi 5 with Compute Module 4 (CM4) - This guide is optimized for this setup
+  - **Alternative**: Raspberry Pi 4B (4GB+ RAM), Raspberry Pi 3B+, or other compatible models
+- **Storage**:
+  - **For CM4**: eMMC storage (32GB+ recommended) or MicroSD card (32GB+ recommended, Class A1 or better)
+  - **For standard Pi**: High-quality microSD card (Class A1 or better, 16GB minimum, 32GB+ recommended)
   - Recommended brands: SanDisk, Kingston, Samsung
-- **Computer**: Windows, macOS, or Linux with SD card reader
+- **Computer**: Windows, macOS, or Linux with SD card reader (or CM4 flashing tool if using eMMC)
 
 ### Download Raspberry Pi Imager
 [Download](https://www.raspberrypi.com/software/) and install the latest Raspberry Pi Imager from the official website.
@@ -27,7 +31,10 @@ When opening Raspberry Pi Imager you will be presented with the following:
 
 ### Step 3: Choose Storage
 1. Click **"CHOOSE STORAGE"**
-2. Select your microSD card from the list
+2. Select your storage device from the list:
+   - **For CM4 with eMMC**: Select your eMMC storage device (if using a CM4 flashing tool/adapter)
+   - **For CM4 with MicroSD**: Select your microSD card
+   - **For standard Pi**: Select your microSD card
    - **Warning**: Make sure you select the correct drive, as all data will be erased!
 
 ### Step 4: Configure Settings (IMPORTANT)
@@ -61,23 +68,26 @@ When opening Raspberry Pi Imager you will be presented with the following:
 4. Wait for the flashing process to complete (this may take several minutes)
 5. Once complete, you'll see a "Write Successful" message
 
-### Step 6: Eject and Insert SD Card
-1. Safely eject the SD card from your computer
-2. Insert the SD card into your Raspberry Pi
+### Step 6: Eject and Insert Storage / Boot
+1. **For MicroSD card**: Safely eject the SD card from your computer and insert it into your Raspberry Pi
+2. **For CM4 with eMMC**: If using eMMC, the image is already on the module. Insert the CM4 into your Raspberry Pi 5 carrier board
 3. Connect any necessary peripherals:
    - Network cable (if using Ethernet) or ensure Wi-Fi is configured
    - USB cable to your printer (Octopus Pro)
    - USB cable for U2C (if using CAN bus)
    - Webcam (optional)
-   - Power supply
+   - Power supply (ensure it's compatible with Raspberry Pi 5 if using Pi 5)
 
 ### Step 7: First Boot
-1. Connect the power supply to your Raspberry Pi
+1. Connect the power supply to your Raspberry Pi 5 / CM4
+   - **Note**: Raspberry Pi 5 requires a 5V/5A USB-C power supply (27W minimum)
+   - Ensure your power supply is compatible with Raspberry Pi 5
 2. The first boot may take **3-5 minutes** as the system:
    - Expands the file system
    - Completes initial setup
    - Configures network settings
 3. Wait for the Raspberry Pi to finish booting (LED activity will indicate boot status)
+   - **Raspberry Pi 5**: Green LED indicates power, activity LED shows boot progress
 
 ## Accessing Mainsail
 

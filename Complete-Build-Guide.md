@@ -11,8 +11,9 @@ Before starting, ensure you have:
 - ✅ BigTreeTech Octopus Pro v1.1 (or compatible)
 - ✅ BigTreeTech EBB SB2209 v1.0
 - ✅ BigTreeTech U2C v2.1
-- ✅ Raspberry Pi 4B (4GB+ recommended) or compatible
-- ✅ MicroSD card (32GB+ recommended, Class A1 or better)
+- ✅ **Raspberry Pi 5 with Compute Module 4 (CM4)** - Recommended setup
+  - Alternative: Raspberry Pi 4B (4GB+), Raspberry Pi 3B+, or other compatible SBC
+- ✅ **CM4 eMMC storage** (32GB+ recommended) or MicroSD card (32GB+ recommended, Class A1 or better)
 - ✅ StealthBurner toolhead
 - ✅ Voron Tap probe
 - ✅ Bambu hotend (or compatible)
@@ -42,7 +43,11 @@ Follow these steps **in order** for a successful setup:
 #### Step 1: Install MainsailOS
 **Time: ~30 minutes**
 
-1. Download and flash MainsailOS to your Raspberry Pi
+**Note**: This guide is optimized for **Raspberry Pi 5 with Compute Module 4 (CM4)**. If using a different Raspberry Pi model, the process is similar but may have minor differences.
+
+1. Download and flash MainsailOS to your Raspberry Pi 5 / CM4
+   - For CM4: Flash to eMMC storage (if using eMMC) or MicroSD card
+   - For standard Pi: Flash to MicroSD card
 2. Configure network settings (Wi-Fi/Ethernet)
 3. Enable SSH access
 4. Complete first boot and updates
@@ -290,6 +295,7 @@ Should see your SB2209 UUID (e.g., `a863bc1811c2`)
    - Review probe settings for Voron Tap
    - Check stepper motor directions and limits
    - Verify build volume (300mm for your printer)
+   - **CM4 Temperature Fan**: The configuration includes `[temperature_fan CM4]` for monitoring and cooling the Compute Module 4. This is already configured for Raspberry Pi 5 with CM4 setup.
 
 4. **Verify all include paths are correct** in `printer.cfg`:
    ```ini

@@ -1,6 +1,6 @@
 # Flashing MainsailOS to Raspberry Pi 5 with CM4
 
-This guide covers how to flash MainsailOS to a **Raspberry Pi 5 with Compute Module 4 (CM4)**. The CM4 can use either eMMC storage or a MicroSD card.
+This guide covers how to flash MainsailOS to a **Raspberry Pi 5 with Compute Module 4 (CM4)**. This guide is optimized for **Raspberry Pad 5** and other CM4 carrier boards. The CM4 can use either eMMC storage or a MicroSD card.
 
 ## 📋 Prerequisites
 
@@ -39,6 +39,14 @@ If your CM4 has eMMC storage, this is the recommended method as it's faster and 
 
 ### Step 1: Prepare CM4 for Flashing
 
+**For Raspberry Pad 5**:
+1. **Power off** your Raspberry Pad 5
+2. **Set CM4 to Bootloader Mode**:
+   - Locate the `nRPIBOOT` pin on your Raspberry Pad 5
+   - **Connect this pin to `GND`** to enable bootloader mode
+   - This prevents the CM4 from booting from eMMC and allows it to be recognized as a USB device
+
+**For other CM4 carrier boards**:
 1. **Power off** your Raspberry Pi 5 and remove the CM4 from the carrier board
 2. **Insert CM4 into flashing tool**:
    - Use the official Raspberry Pi CM4 IO Board, or
@@ -49,9 +57,17 @@ If your CM4 has eMMC storage, this is the recommended method as it's faster and 
 
 ### Step 2: Connect to Computer
 
+**For Raspberry Pad 5**:
+1. **Connect Raspberry Pad 5 to your computer**:
+   - Use a USB cable to connect the Raspberry Pad 5's USB port to your computer
+   - Provide power to the Raspberry Pad 5 to turn it on
+   - The CM4 should appear as a USB mass storage device
+
+**For CM4 IO Board**:
 1. **Connect CM4 IO Board to your computer**:
    - Use USB-C cable to connect the CM4 IO Board to your computer
    - The CM4 should appear as a USB mass storage device
+
 2. **Verify connection**:
    - On Windows: Check Device Manager for "USB Mass Storage Device"
    - On macOS: Check Disk Utility for the CM4 device
@@ -89,8 +105,15 @@ If your CM4 has eMMC storage, this is the recommended method as it's faster and 
    - Wait for the flashing process to complete (may take 5-10 minutes)
    - You'll see "Write Successful" when done
 
-### Step 4: Eject and Install CM4
+### Step 4: Eject and Finalize Setup
 
+**For Raspberry Pad 5**:
+1. **Safely eject** the CM4 device from your computer
+2. **Disconnect the `nRPIBOOT` pin from `GND`** to disable bootloader mode
+3. **Power cycle** the Raspberry Pad 5
+4. The CM4 should now boot from the newly flashed MainsailOS on the eMMC
+
+**For other CM4 carrier boards**:
 1. **Safely eject** the CM4 device from your computer
 2. **Remove CM4 from flashing tool**
 3. **Insert CM4 into your Raspberry Pi 5 carrier board**

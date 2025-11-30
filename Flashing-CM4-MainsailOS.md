@@ -11,7 +11,7 @@ This guide covers how to flash MainsailOS to a **BigTreeTech Raspberry Pad 5** w
 - ✅ Compute Module 4 (CM4) - with or without eMMC
 - ✅ MicroSD card (32GB+ recommended, Class A1 or better) - if not using eMMC
 - ✅ USB cable (for connecting to computer during flashing)
-- ✅ USB-C power supply (5V/5A, 27W minimum) - for Raspberry Pi 5
+- ✅ USB-C power supply (5V/5A, 27W minimum) - for Raspberry Pad 5 with CM4
 - ✅ Computer (Windows, macOS, or Linux)
 - ✅ Access to USBOTG and BOOT switches on Raspberry Pad 5 (or jumper wire if using nRPIBOOT pin method)
 
@@ -133,7 +133,7 @@ If your CM4 has eMMC storage, this is the recommended method as it's faster and 
 
 1. **Ensure power supply is connected** to BigTreeTech Raspberry Pad 5:
    - Use a 5V/5A USB-C power supply (27W minimum)
-   - Ensure power supply is compatible with Raspberry Pi 5 / CM4
+   - Ensure power supply is compatible with CM4 (5V/5A, 27W minimum)
 
 2. **Connect peripherals**:
    - Network cable (if using Ethernet) or ensure Wi-Fi is configured
@@ -254,7 +254,7 @@ make
 
 1. **Safely eject** the device
 2. **Remove CM4** from flashing tool
-3. **Insert CM4** into Raspberry Pi 5 carrier board
+3. **Insert CM4** into Raspberry Pad 5 carrier board
 4. **Boot** and verify
 
 ---
@@ -299,7 +299,7 @@ make
 1. **Verify switches are OFF**: Ensure both `USBOTG` and `BOOT` switches are set to **OFF** after flashing
    - This is the most common issue - the board won't boot if these switches are still ON
    - If using `nRPIBOOT` pin method, ensure it's disconnected from `GND`
-2. **Check power supply**: Raspberry Pi 5 / CM4 needs 5V/5A USB-C power supply (27W minimum)
+2. **Check power supply**: CM4 needs 5V/5A USB-C power supply (27W minimum)
 3. **Verify CM4 insertion**: Ensure CM4 is properly seated in the Raspberry Pad 5
 4. **Check for shorts**: Inspect Raspberry Pad 5 for any issues or loose connections
 5. **Try re-flashing**: The image may not have flashed correctly - repeat the flashing process
@@ -340,7 +340,7 @@ make
 - **Compact form factor** suitable for Voron builds
 - **Supports both eMMC and MicroSD** storage options
 - **USB boot mode** via nRPIBOOT pin for easy flashing
-- **Compatible with Raspberry Pi 5** specifications
+- **Designed for CM4** with Raspberry Pi 5 compatible specifications
 
 ### CM4 vs Standard Raspberry Pi
 
@@ -358,8 +358,8 @@ make
 
 ### Power Requirements
 
-- **Raspberry Pi 5**: Requires 5V/5A USB-C power supply (27W minimum)
-- **CM4 IO Board**: May need separate power supply during flashing
+- **Raspberry Pad 5 with CM4**: Requires 5V/5A USB-C power supply (27W minimum)
+- **During flashing**: Ensure Raspberry Pad 5 is properly powered
 - **During operation**: Ensure adequate power for all connected devices
 
 ### Storage Recommendations

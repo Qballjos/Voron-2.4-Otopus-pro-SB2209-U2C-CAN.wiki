@@ -100,10 +100,15 @@ Crowsnest is the recommended webcam streaming solution for Klipper/Mainsail. It 
    rtsp_port: 8554
    port: 8080
    device: /dev/video0
-   resolution: 1920x1080
-   max_fps: 30
+   resolution: 640x480
+   max_fps: 15
    v4l2ctl: focus_auto=0,focus_absolute=30
    ```
+   
+   **⚠️ Performance Note**: For Raspberry Pi/CM4, it's recommended to use:
+   - **Resolution**: 640x480 (or maximum 800x600) to prevent excessive CPU usage
+   - **FPS**: 15-30 fps (lower is better for system performance)
+   - Higher resolutions may cause print quality issues due to CPU load
 
 ### Step 2: Find Your Camera Device
 
@@ -126,7 +131,7 @@ Crowsnest is the recommended webcam streaming solution for Klipper/Mainsail. It 
 
 **Common camera configurations**:
 
-#### Logitech C920 (USB Webcam)
+#### Logitech C920 (USB Webcam) - Recommended Settings
 ```ini
 [cam 1]
 name: c920
@@ -135,12 +140,14 @@ enable_rtsp: true
 rtsp_port: 8554
 port: 8080
 device: /dev/video0
-resolution: 1920x1080
-max_fps: 30
+resolution: 640x480
+max_fps: 15
 v4l2ctl: focus_auto=0,focus_absolute=30
 ```
 
-#### Raspberry Pi Camera Module (CSI)
+**Performance Note**: 640x480 @ 15fps is recommended for Raspberry Pi/CM4. Higher resolutions may impact print quality.
+
+#### Raspberry Pi Camera Module (CSI) - Recommended Settings
 ```ini
 [cam 1]
 name: rpi_cam
@@ -149,9 +156,11 @@ enable_rtsp: true
 rtsp_port: 8554
 port: 8080
 device: /dev/video0
-resolution: 1920x1080
-max_fps: 30
+resolution: 640x480
+max_fps: 15
 ```
+
+**Performance Note**: Lower resolution and FPS help maintain system performance during printing.
 
 #### Multiple Cameras
 ```ini
@@ -160,17 +169,19 @@ name: c920
 mode: camera-streamer
 port: 8080
 device: /dev/video0
-resolution: 1920x1080
-max_fps: 30
+resolution: 640x480
+max_fps: 15
 
 [cam 2]
 name: rpi_cam
 mode: camera-streamer
 port: 8081
 device: /dev/video1
-resolution: 1280x720
-max_fps: 30
+resolution: 640x480
+max_fps: 15
 ```
+
+**Note**: When using multiple cameras, keep resolutions and FPS lower to maintain system performance.
 
 ### Step 4: Start Crowsnest Service
 
@@ -325,17 +336,26 @@ custom_flags: --timeout=5 --format=MJPEG
 
 ### Poor Video Quality
 
-1. **Adjust resolution**:
+1. **Adjust resolution** (recommended: 640x480 for Raspberry Pi):
    ```ini
-   resolution: 1280x720  # Lower resolution for better performance
+   resolution: 640x480  # Recommended for Raspberry Pi/CM4
+   # Maximum recommended: 800x600
    ```
 
-2. **Adjust FPS**:
+2. **Adjust FPS** (recommended: 15fps):
    ```ini
-   max_fps: 15  # Lower FPS for better performance
+   max_fps: 15  # Recommended for Raspberry Pi/CM4
    ```
 
 3. **Check USB bandwidth**: Use USB 2.0 port if having issues
+
+4. **Adjust camera focus** (for USB webcams):
+   ```ini
+   v4l2ctl: focus_auto=0,focus_absolute=30
+   ```
+   Adjust `focus_absolute` value (0-255) to improve focus
+
+**Important**: Higher resolutions (1920x1080) can cause excessive CPU usage and may affect print quality. Stick to 640x480 or maximum 800x600 for best performance.
 
 ### Camera Freezes or Disconnects
 
@@ -364,7 +384,7 @@ Your `crowsnest.conf` should be located at:
 - `~/printer_data/config/crowsnest.conf` (recommended)
 - `~/crowsnest/crowsnest.conf` (if using default location)
 
-**Example complete configuration**:
+**Example complete configuration** (optimized for Raspberry Pi/CM4):
 ```ini
 [crowsnest]
 log_path: ~/printer_data/logs/crowsnest.log
@@ -379,16 +399,35 @@ enable_rtsp: true
 rtsp_port: 8554
 port: 8080
 device: /dev/video0
-resolution: 1920x1080
-max_fps: 30
+resolution: 640x480
+max_fps: 15
 v4l2ctl: focus_auto=0,focus_absolute=30
 ```
+
+**Performance Recommendations**:
+- **Resolution**: 640x480 (recommended) or maximum 800x600
+- **FPS**: 15 fps (recommended) or maximum 30 fps
+- Higher settings may cause CPU load issues and affect print quality
+
+## Best Practices
+
+1. **Resolution**: Use 640x480 (recommended) or maximum 800x600 for Raspberry Pi/CM4
+2. **Frame Rate**: Use 15 fps (recommended) or maximum 30 fps
+3. **Multiple cameras**: Keep resolutions and FPS lower when using multiple cameras
+4. **USB bandwidth**: Use USB 2.0 ports if experiencing issues
+5. **Lighting**: Ensure adequate lighting for better image quality
+6. **Camera placement**: Position camera to minimize reflections and shadows
+7. **Use Update Manager**: Install and update via Moonraker Update Manager for easy maintenance
+8. **Test performance**: Monitor CPU usage and adjust settings if print quality is affected
+
+**⚠️ Important**: Higher resolutions (1920x1080) can cause excessive CPU usage on Raspberry Pi/CM4 and may negatively impact print quality. Stick to recommended settings for best performance.
 
 ## Additional Resources
 
 - [Crowsnest GitHub](https://github.com/mainsail-crew/crowsnest)
 - [Crowsnest Documentation](https://github.com/mainsail-crew/crowsnest/blob/master/README.md)
 - [Mainsail Webcam Setup](https://docs.mainsail.xyz/features/webcam)
+- [Optimal Camera Setup Guide](https://www.obico.io/docs/user-guides/webcam-streaming-resolution-framerate-klipper/)
 
 ---
 

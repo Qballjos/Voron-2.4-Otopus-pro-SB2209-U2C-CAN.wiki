@@ -15,6 +15,8 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
 - Klipper installed and running
 - Bed probe configured (Voron Tap, Klicky, etc.)
 - MainsailOS or compatible Klipper setup
+- **`[exclude_object]` section** must be defined in `printer.cfg` (required for KAMP to work)
+- **Slicer must label objects** in G-code (most modern slicers do this automatically)
 
 ## Installation
 
@@ -66,9 +68,42 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
 
 ## Configuration
 
-### Step 1: Include KAMP in printer.cfg
+### Step 1: Enable Exclude Object (Required)
+
+**⚠️ IMPORTANT**: KAMP requires `[exclude_object]` to be enabled in your `printer.cfg`. This allows KAMP to detect print areas from object labels in your G-code.
 
 1. **Edit your `printer.cfg`**:
+   ```bash
+   nano ~/printer_data/config/printer.cfg
+   ```
+
+2. **Add or verify `[exclude_object]` section**:
+   ```ini
+   [exclude_object]
+   ```
+   
+   This section can be empty - it just needs to exist.
+
+3. **Enable object processing in Moonraker** (if not already enabled):
+   - Edit `moonraker.conf`:
+     ```bash
+     nano ~/printer_data/moonraker.conf
+     ```
+   
+   - In the `[file_manager]` section, ensure:
+     ```ini
+     [file_manager]
+     enable_object_processing: True
+     ```
+   
+   - Save and restart Moonraker:
+     ```bash
+     sudo systemctl restart moonraker
+     ```
+
+### Step 2: Include KAMP in printer.cfg
+
+1. **Edit your `printer.cfg`** (if not already open):
    ```bash
    nano ~/printer_data/config/printer.cfg
    ```
@@ -78,9 +113,14 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
    [include KAMP/*cfg]
    ```
    
-   Or if you installed manually to a different location:
+   **If installed via Update Manager** (recommended):
    ```ini
    [include Klipper-Adaptive-Meshing-Purging/Adaptive_Meshing.cfg]
+   ```
+   
+   **If installed manually to config folder**:
+   ```ini
+   [include KAMP/*cfg]
    ```
 
 3. **Save and restart Klipper**:
@@ -88,16 +128,18 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
    sudo systemctl restart klipper
    ```
 
-### Step 2: Configure KAMP Settings
+### Step 3: Configure KAMP Settings
 
 1. **Edit KAMP Settings file**:
-   ```bash
-   nano ~/printer_data/config/KAMP/KAMP_Settings.cfg
-   ```
    
-   Or if using the repository structure:
+   **If installed via Update Manager** (recommended):
    ```bash
    nano ~/Klipper-Adaptive-Meshing-Purging/KAMP_Settings.cfg
+   ```
+   
+   **If installed manually to config folder**:
+   ```bash
+   nano ~/printer_data/config/KAMP/KAMP_Settings.cfg
    ```
 
 2. **Review and adjust settings**:
@@ -130,7 +172,7 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
    variable_detach_macro: 'Dock_Probe'    # Your detach macro name
    ```
 
-### Step 3: Enable KAMP Features
+### Step 4: Enable KAMP Features
 
 In `KAMP_Settings.cfg`, you can enable/disable specific features by including/excluding config files:
 
@@ -169,14 +211,27 @@ KAMP automatically hooks into the mesh creation process, so you don't need to ma
 
 ## Usage
 
+### Slicer Configuration
+
+**Important**: Your slicer must label objects in the G-code for KAMP to work. Most modern slicers do this automatically, but verify:
+
+- **PrusaSlicer/SuperSlicer**: Object labeling is automatic
+- **Cura**: Enable "Label Objects" in post-processing or use a plugin
+- **OrcaSlicer**: Object labeling is automatic
+
 ### Using KAMP
 
 1. **Start a print** as normal through Mainsail
 2. **KAMP automatically**:
-   - Detects your print area from the G-code
+   - Detects your print area from object labels in the G-code
    - Creates a bed mesh only in that area
    - Performs adaptive purging based on print size
    - Parks the printhead near the print area (if Smart Park enabled)
+
+**Note**: If KAMP doesn't create an adaptive mesh, check that:
+- `[exclude_object]` is in your `printer.cfg`
+- Your slicer is labeling objects
+- Object processing is enabled in Moonraker
 
 ### Manual Commands
 
@@ -222,10 +277,15 @@ variable_detach_macro: 'Dock_Probe'
 
 ### KAMP Not Creating Meshes
 
-1. **Check include path**: Verify `[include KAMP/*cfg]` is in `printer.cfg`
-2. **Check KAMP files exist**: `ls ~/printer_data/config/KAMP/`
-3. **Check Klipper logs**: `tail -f ~/printer_data/logs/klippy.log`
-4. **Enable verbose mode**: Set `variable_verbose_enable: True` in `KAMP_Settings.cfg`
+1. **Check `[exclude_object]` is enabled**: Verify `[exclude_object]` section exists in `printer.cfg`
+2. **Check object processing**: Verify `enable_object_processing: True` in Moonraker `[file_manager]` section
+3. **Check slicer object labeling**: Ensure your slicer is labeling objects in G-code
+4. **Check include path**: Verify KAMP include is in `printer.cfg`
+5. **Check KAMP files exist**: 
+   - Update Manager: `ls ~/Klipper-Adaptive-Meshing-Purging/`
+   - Manual: `ls ~/printer_data/config/KAMP/`
+6. **Check Klipper logs**: `tail -f ~/printer_data/logs/klippy.log`
+7. **Enable verbose mode**: Set `variable_verbose_enable: True` in `KAMP_Settings.cfg`
 
 ### Mesh Area Too Small/Large
 
@@ -254,6 +314,15 @@ cd ~/Klipper-Adaptive-Meshing-Purging
 git pull
 ```
 Then restart Klipper: `sudo systemctl restart klipper`
+
+## Best Practices
+
+1. **Always enable `[exclude_object]`** in `printer.cfg` - KAMP requires this
+2. **Enable object processing** in Moonraker `[file_manager]` section
+3. **Use Update Manager** for easy updates and maintenance
+4. **Test with small prints first** to verify KAMP is working correctly
+5. **Adjust purge settings** based on your filament and print needs
+6. **Monitor mesh creation** - KAMP should create smaller meshes for smaller prints
 
 ## Additional Resources
 

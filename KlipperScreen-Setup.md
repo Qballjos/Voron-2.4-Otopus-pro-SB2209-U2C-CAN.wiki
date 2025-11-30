@@ -107,13 +107,10 @@ KlipperScreen provides a touchscreen interface for your 3D printer, allowing you
 
 1. **Edit KlipperScreen configuration**:
    ```bash
-   nano ~/printer_data/config/KlipperScreen.cfg
+   nano ~/printer_data/config/KlipperScreen.conf
    ```
    
-   Or if the file doesn't exist, create it:
-   ```bash
-   nano ~/.KlipperScreen.conf
-   ```
+   **Note**: The configuration file should be `KlipperScreen.conf` (not `.cfg`) and located in `~/printer_data/config/`
 
 2. **Basic configuration** (example):
    ```ini
@@ -122,6 +119,14 @@ KlipperScreen provides a touchscreen interface for your 3D printer, allowing you
    use_dpms: False
    show_heater_power: True
    print_sort_dir: date_desc
+   theme: material-dark
+   
+   # Display settings
+   screen_blanking: "screen_off"
+   screen_blanking_timeout: 300
+   
+   # Screen rotation (if needed: 0, 90, 180, 270)
+   # screen_rotation: 0
    
    [preheat PLA]
    extruder: 220
@@ -136,7 +141,7 @@ KlipperScreen provides a touchscreen interface for your 3D printer, allowing you
    heater_bed: 80
    ```
 
-3. **For Raspberry Pad 5 specific settings**:
+3. **For Raspberry Pad 5 with webcam**:
    ```ini
    [main]
    printer_name: Voron 2.4
@@ -145,9 +150,9 @@ KlipperScreen provides a touchscreen interface for your 3D printer, allowing you
    print_sort_dir: date_desc
    theme: material-dark
    
-   # Display settings
-   screen_blanking: "screen_off"
-   screen_blanking_timeout: 300
+   [printer Voron_2.4]
+   # Webcam URL (use absolute URL for KlipperScreen compatibility)
+   camera_url: http://YOUR_PRINTER_IP:8080/?action=stream
    ```
 
 ### Step 3: Start KlipperScreen Service
@@ -196,6 +201,7 @@ If touchscreen isn't working correctly:
 
 1. **Install calibration tool**:
    ```bash
+   sudo apt update
    sudo apt install xinput-calibrator
    ```
 
@@ -205,6 +211,36 @@ If touchscreen isn't working correctly:
    ```
 
 3. **Follow on-screen instructions** to calibrate
+
+4. **Save calibration** (if prompted, save to `/etc/X11/xorg.conf.d/99-calibration.conf`)
+
+### Screen Rotation
+
+If your display is rotated incorrectly:
+
+1. **Edit KlipperScreen configuration**:
+   ```bash
+   nano ~/printer_data/config/KlipperScreen.conf
+   ```
+
+2. **Add screen rotation**:
+   ```ini
+   [main]
+   screen_rotation: 90  # Options: 0, 90, 180, 270
+   ```
+
+3. **Or use kernel parameter** (alternative method):
+   - Edit `/boot/firmware/cmdline.txt` (or `/boot/cmdline.txt`):
+     ```bash
+     sudo nano /boot/firmware/cmdline.txt
+     ```
+   - Add: `video=DSI-1:1920x1080M@60,rotate=90` (adjust as needed)
+   - Reboot
+
+4. **Restart KlipperScreen**:
+   ```bash
+   sudo systemctl restart KlipperScreen
+   ```
 
 ## Customization
 
@@ -323,10 +359,20 @@ git pull
 - **Display Driver**: May need to download dt-blob.bin for DSI display (see Step 1)
 - **Alternative Repository**: BigTreeTech may provide a modified KlipperScreen - check their GitHub if you encounter issues
 
+## Best Practices
+
+1. **Use Update Manager** for easy installation and updates
+2. **Configuration file location**: `~/printer_data/config/KlipperScreen.conf` (not `.cfg`)
+3. **Screen rotation**: Use `screen_rotation` in config file for software rotation
+4. **Webcam URLs**: Use absolute URLs (with IP address) for KlipperScreen compatibility
+5. **Theme selection**: Choose a theme that works well with your display
+6. **Regular updates**: Keep KlipperScreen updated via Update Manager
+
 ## Additional Resources
 
 - [KlipperScreen GitHub](https://github.com/KlipperScreen/KlipperScreen)
 - [KlipperScreen Documentation](https://klipperscreen.readthedocs.io/)
+- [KlipperScreen Configuration Guide](https://klipperscreen.readthedocs.io/en/latest/Configuration/)
 - [BigTreeTech Raspberry Pad 5 Manual](https://github.com/bigtreetech/Raspberry-Pad)
 
 ---

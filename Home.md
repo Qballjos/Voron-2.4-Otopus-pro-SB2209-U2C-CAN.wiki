@@ -31,7 +31,13 @@ For detailed information on specific topics, see these individual guides:
 
 9. [Final steps for CAN](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Final-steps-for-CAN)
 
-10. [Backup Best Practices](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Backup-Best-Practices) ⚠️ **Important!**
+10. [KAMP Setup](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/KAMP-Setup) - Adaptive meshing & purging
+
+11. [KlipperScreen Setup](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/KlipperScreen-Setup) - Touchscreen interface
+
+12. [Webcam/Crowsnest Setup](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Webcam-Crowsnest-Setup) - Camera streaming
+
+13. [Backup Best Practices](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Backup-Best-Practices) ⚠️ **Important!**
 
 * [Connection schematics](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Connection-schema)
 

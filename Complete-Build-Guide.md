@@ -351,9 +351,57 @@ Should see your SB2209 UUID (e.g., `a863bc1811c2`)
 
 ---
 
-### Phase 6: Initial Calibration & Testing
+### Phase 6: Additional Features Setup
 
-#### Step 13: Initial Calibration
+#### Step 13: Setup KAMP (Klipper Adaptive Meshing & Purging)
+**Time: ~30 minutes**
+
+KAMP automatically creates bed meshes only where your print will be, saving time and reducing probe wear.
+
+1. Install KAMP via Moonraker Update Manager or manually
+2. Configure KAMP settings
+3. Update your macros to use KAMP
+
+📖 **Detailed Guide**: [KAMP Setup](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/KAMP-Setup)
+
+**Verification**: KAMP creates adaptive meshes when starting prints
+
+---
+
+#### Step 14: Setup KlipperScreen (Optional)
+**Time: ~30 minutes**
+
+If you have a touchscreen display connected to your Raspberry Pad 5, set up KlipperScreen for local control.
+
+1. Install KlipperScreen via Moonraker Update Manager or KIAUH
+2. Configure display settings
+3. Customize KlipperScreen interface
+
+📖 **Detailed Guide**: [KlipperScreen Setup](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/KlipperScreen-Setup)
+
+**Verification**: KlipperScreen displays on your touchscreen
+
+---
+
+#### Step 15: Setup Webcam with Crowsnest
+**Time: ~20 minutes**
+
+Set up a webcam for monitoring your prints remotely.
+
+1. Connect USB webcam to Raspberry Pad 5
+2. Install Crowsnest via Moonraker Update Manager
+3. Configure camera settings
+4. Add webcam to Mainsail interface
+
+📖 **Detailed Guide**: [Webcam/Crowsnest Setup](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Webcam-Crowsnest-Setup)
+
+**Verification**: Webcam feed visible in Mainsail interface
+
+---
+
+### Phase 7: Initial Calibration & Testing
+
+#### Step 16: Initial Calibration
 **Time: ~1-2 hours**
 
 1. **PID Tune Heater Bed**:
@@ -396,7 +444,7 @@ Should see your SB2209 UUID (e.g., `a863bc1811c2`)
 
 ---
 
-#### Step 14: Backup Your Configuration
+#### Step 17: Backup Your Configuration
 **Time: ~10 minutes**
 
 **⚠️ IMPORTANT**: Always backup your working configuration!
@@ -449,11 +497,16 @@ Use this checklist to verify your setup is complete:
 - [ ] Klipper starts without errors
 - [ ] All MCUs connected (mcu + EBBCan)
 
+### Additional Features
+- [ ] KAMP installed and configured
+- [ ] KlipperScreen working (if using touchscreen)
+- [ ] Webcam/Crowsnest configured and streaming
+
 ### Calibration
 - [ ] PID tuned for bed and hotend
 - [ ] Z-offset calibrated
 - [ ] Quad gantry leveled
-- [ ] Bed mesh created
+- [ ] Bed mesh created (or KAMP adaptive mesh working)
 - [ ] All axes home correctly
 - [ ] Movement tested in all directions
 

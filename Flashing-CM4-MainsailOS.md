@@ -110,17 +110,24 @@ If your CM4 has eMMC storage, this is the recommended method as it's faster and 
 
 ### Step 4: Eject and Finalize Setup
 
-**For Raspberry Pad 5**:
-1. **Safely eject** the CM4 device from your computer
-2. **Disconnect the `nRPIBOOT` pin from `GND`** to disable bootloader mode
-3. **Power cycle** the Raspberry Pad 5
-4. The CM4 should now boot from the newly flashed MainsailOS on the eMMC
+1. **Safely eject** the CM4 device from your computer:
+   - **Windows**: Right-click the drive and select "Eject"
+   - **macOS**: Drag the device to Trash or use Disk Utility to eject
+   - **Linux**: Use `sudo umount /dev/sdX` (replace X with your device letter)
 
-**For other CM4 carrier boards**:
-1. **Safely eject** the CM4 device from your computer
-2. **Remove CM4 from flashing tool**
-3. **Insert CM4 into your Raspberry Pi 5 carrier board**
-4. **Remove boot jumper** (if you set one) - CM4 should now boot normally
+2. **Disconnect USB-C cable** from your computer
+
+3. **Set switches back to normal boot mode**:
+   - **Set both `USBOTG` and `BOOT` switches to the `OFF` position**
+   - This disables bootloader mode and allows normal boot from eMMC
+   - **Important**: The board will NOT boot if these switches are still ON!
+   - (If using `nRPIBOOT` pin method instead, disconnect it from `GND`)
+
+4. **Power cycle** the BigTreeTech Raspberry Pad 5:
+   - Disconnect and reconnect the power supply, or
+   - Press the reset button (if available)
+
+5. **The CM4 should now boot** from the newly flashed MainsailOS on the eMMC
 
 ### Step 5: First Boot
 

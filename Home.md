@@ -1,8 +1,18 @@
 Welcome to the Voron-2.4-Otopus-pro-SB2209-U2C-CAN wiki!
 
-Here I'll be adding all steps to get the config to work but as mentioned this is all still a work in progress
-
 **⚠️ IMPORTANT**: This wiki is for **SB2209** (not EBB36). The repository has been updated to focus on SB2209 configuration.
+
+## 🚀 Start Here: Complete Build Guide
+
+**New to this setup?** Follow the comprehensive step-by-step guide:
+
+👉 **[Complete Step-by-Step Build Guide](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Complete-Build-Guide)** - Follow this for a complete walkthrough from start to finish!
+
+---
+
+## 📖 Individual Guides (Reference)
+
+For detailed information on specific topics, see these individual guides:
 
 1. [install Mainsail](https://github.com/Qballjos/Voron-2.4-Otopus-pro-SB2209-U2C-CAN/wiki/Mainsail-OS-install)
 

@@ -201,7 +201,7 @@ max_fps: 15
    tail -f ~/printer_data/logs/crowsnest.log
    ```
 
-## Integration with Mainsail
+## Integration with Mainsail and KlipperScreen
 
 ### Step 1: Add Webcam to Mainsail
 
@@ -218,7 +218,39 @@ max_fps: 15
 
 5. **Save settings**
 
-### Step 2: Test Webcam
+### Step 2: Add Webcam to KlipperScreen (Optional)
+
+If you're using KlipperScreen and want to view the webcam on the touchscreen:
+
+1. **Edit KlipperScreen configuration**:
+   ```bash
+   nano ~/printer_data/config/KlipperScreen.conf
+   ```
+
+2. **Add camera URL** to your printer section:
+   ```ini
+   [printer _PRINTER_]
+   camera_url: http://127.0.0.1/webcam/?action=stream
+   ```
+   
+   **Note**: 
+   - Replace `_PRINTER_` with your actual printer name (or use the default)
+   - The URL should match your Crowsnest webcam port (default: 8080)
+   - Use `127.0.0.1` (localhost) for local access
+   - For remote access, use your printer's IP address
+
+3. **Restart KlipperScreen**:
+   ```bash
+   sudo systemctl restart KlipperScreen
+   ```
+
+**Troubleshooting KlipperScreen webcam**:
+- Ensure the camera URL matches your Crowsnest configuration
+- Check that Crowsnest is running: `sudo systemctl status crowsnest`
+- Verify the webcam stream works in a browser first
+- Some KlipperScreen versions may require absolute URLs instead of relative
+
+### Step 3: Test Webcam
 
 1. **Check webcam stream**:
    - Open browser and navigate to: `http://YOUR_PRINTER_IP:8080/?action=stream`

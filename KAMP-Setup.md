@@ -16,7 +16,8 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
 - Bed probe configured (Voron Tap, Klicky, etc.)
 - MainsailOS or compatible Klipper setup
 - **`[exclude_object]` section** must be defined in `printer.cfg` (required for KAMP to work)
-- **Slicer must label objects** in G-code (most modern slicers do this automatically)
+- **`enable_object_processing: True`** must be set in `moonraker.conf` (required for KAMP to detect objects)
+- **Slicer must label objects** in G-code (most modern slicers do this automatically - ensure object labeling is enabled in slicer settings)
 
 ## Installation
 
@@ -68,40 +69,53 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
 
 ## Configuration
 
-### Step 1: Enable Exclude Object (Required)
+### Step 1: Enable Exclude Object and Object Processing (Required - Do This First!)
 
-**⚠️ IMPORTANT**: KAMP requires `[exclude_object]` to be enabled in your `printer.cfg`. This allows KAMP to detect print areas from object labels in your G-code.
+**⚠️ CRITICAL**: KAMP requires both `[exclude_object]` in `printer.cfg` AND `enable_object_processing: True` in `moonraker.conf` to work properly.
 
 1. **Edit your `printer.cfg`**:
    ```bash
    nano ~/printer_data/config/printer.cfg
    ```
 
-2. **Add or verify `[exclude_object]` section**:
+2. **Add or verify `[exclude_object]` section** (can be empty, just needs to exist):
    ```ini
    [exclude_object]
    ```
-   
-   This section can be empty - it just needs to exist.
+   This section must exist in your `printer.cfg` for KAMP to work.
 
-3. **Enable object processing in Moonraker** (if not already enabled):
-   - Edit `moonraker.conf`:
-     ```bash
-     nano ~/printer_data/moonraker.conf
-     ```
-   
-   - In the `[file_manager]` section, ensure:
-     ```ini
-     [file_manager]
-     enable_object_processing: True
-     ```
-   
-   - Save and restart Moonraker:
-     ```bash
-     sudo systemctl restart moonraker
-     ```
+3. **Edit your `moonraker.conf`**:
+   ```bash
+   nano ~/printer_data/moonraker.conf
+   ```
 
-### Step 2: Include KAMP in printer.cfg
+4. **Enable object processing** in the `[file_manager]` section:
+   ```ini
+   [file_manager]
+   enable_object_processing: True
+   ```
+   
+   **Note**: This is required for KAMP to detect objects in your G-code files. Without this, KAMP cannot create adaptive meshes.
+
+5. **Restart Moonraker**:
+   ```bash
+   sudo systemctl restart moonraker
+   ```
+
+### Step 2: Verify Slicer Object Labeling
+
+**⚠️ IMPORTANT**: Your slicer must label objects in the G-code for KAMP to work. Most modern slicers do this automatically, but verify:
+
+- **PrusaSlicer/SuperSlicer**: Object labeling is enabled by default
+- **Cura**: May need to enable in settings
+- **OrcaSlicer**: Object labeling is enabled by default
+
+**Verify object labeling**:
+- Open a sliced G-code file in a text editor
+- Search for `EXCLUDE_OBJECT_DEFINE` or `EXCLUDE_OBJECT_START`
+- If you see these commands, object labeling is working
+
+### Step 3: Include KAMP in printer.cfg
 
 1. **Edit your `printer.cfg`** (if not already open):
    ```bash
@@ -128,7 +142,7 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
    sudo systemctl restart klipper
    ```
 
-### Step 3: Configure KAMP Settings
+### Step 4: Configure KAMP Settings
 
 1. **Edit KAMP Settings file**:
    
@@ -172,7 +186,7 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
    variable_detach_macro: 'Dock_Probe'    # Your detach macro name
    ```
 
-### Step 4: Enable KAMP Features
+### Step 5: Enable KAMP Features
 
 In `KAMP_Settings.cfg`, you can enable/disable specific features by including/excluding config files:
 
@@ -192,7 +206,7 @@ In `KAMP_Settings.cfg`, you can enable/disable specific features by including/ex
 
 **Note**: You typically want either `Line_Purge.cfg` OR `Voron_Purge.cfg`, not both.
 
-### Step 4: Update Your Macros
+### Step 6: Update Your Macros (Optional)
 
 KAMP works with your existing `PRINT_START` macro. Make sure your `PRINT_START` macro calls the KAMP meshing:
 

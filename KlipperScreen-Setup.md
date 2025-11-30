@@ -141,12 +141,19 @@ KlipperScreen provides a touchscreen interface for your 3D printer, allowing you
    heater_bed: 80
    ```
 
-3. **For Raspberry Pad 5 with webcam**:
+3. **For Raspberry Pad 5 with webcam integration**:
    ```ini
    [main]
    printer_name: Voron 2.4
    use_dpms: False
    show_heater_power: True
+   
+   # Webcam integration (if using Crowsnest)
+   [printer _PRINTER_]
+   camera_url: http://127.0.0.1/webcam/?action=stream
+   ```
+   
+   **Note**: Replace `_PRINTER_` with your actual printer name, or use the default printer name. The camera URL should match your Crowsnest webcam configuration.
    print_sort_dir: date_desc
    theme: material-dark
    

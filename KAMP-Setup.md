@@ -17,7 +17,9 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
 - MainsailOS or compatible Klipper setup
 - **`[exclude_object]` section** must be defined in `printer.cfg` (required for KAMP to work)
 - **`enable_object_processing: True`** must be set in `moonraker.conf` (required for KAMP to detect objects)
-- **Slicer must label objects** in G-code - **OrcaSlicer** and **BambuLab Studio** both support object labeling automatically
+- **Slicer**: **OrcaSlicer** or **BambuLab Studio** (recommended - both support object labeling automatically)
+- **Slicer must be configured for Klipper firmware** (not Marlin)
+- **Start G-code must call `PRINT_START`** macro (do NOT include `BED_MESH_CALIBRATE` - KAMP handles this)
 
 ## Installation
 
@@ -102,25 +104,107 @@ KAMP (Klipper Adaptive Meshing & Purging) is a powerful tool that automatically 
    sudo systemctl restart moonraker
    ```
 
-### Step 2: Verify Slicer Object Labeling
+### Step 2: Configure Your Slicer
 
-**⚠️ IMPORTANT**: Your slicer must label objects in the G-code for KAMP to work. Both **OrcaSlicer** and **BambuLab Studio** support object labeling automatically.
+**⚠️ IMPORTANT**: Your slicer must be properly configured for Klipper and object labeling to work with KAMP. Follow the instructions below for your slicer.
 
-**OrcaSlicer**:
-- Object labeling is enabled by default
-- No additional configuration needed
-- Works seamlessly with KAMP
+#### OrcaSlicer Configuration
 
-**BambuLab Studio**:
-- Object labeling is enabled by default
-- No additional configuration needed
-- Works seamlessly with KAMP
+1. **Printer Profile Setup**:
+   - **Add/Import Printer**: Go to `Printer` → `Add Printer` or import a Voron 2.4 profile
+   - **Firmware Type**: Ensure firmware type is set to **Klipper** (not Marlin)
+   - **Bed Size**: Set to 300x300mm (or your actual bed size)
+   - **Nozzle Size**: Configure according to your hotend
 
-**Verify object labeling**:
-1. Slice a model with multiple objects in your slicer (OrcaSlicer or BambuLab Studio)
-2. Open the generated G-code file in a text editor
-3. Search for `EXCLUDE_OBJECT_DEFINE` or `EXCLUDE_OBJECT_START`
-4. If you see these commands, object labeling is working correctly
+2. **Object Labeling (Required for KAMP)**:
+   - Object labeling is **enabled by default** in OrcaSlicer
+   - No additional configuration needed
+   - OrcaSlicer automatically generates `EXCLUDE_OBJECT_DEFINE` and `EXCLUDE_OBJECT_START` commands
+
+3. **Start G-code Configuration**:
+   - Go to `Printer Settings` → `Machine G-code`
+   - Ensure your `Start G-code` includes:
+     ```gcode
+     PRINT_START
+     ```
+   - **Do NOT** include `BED_MESH_CALIBRATE` in your start G-code - KAMP will handle this automatically
+   - Example start G-code:
+     ```gcode
+     PRINT_START EXTRUDER_TEMP=[first_layer_temperature] BED_TEMP=[first_layer_bed_temperature]
+     ```
+   - KAMP will automatically create the adaptive mesh when `PRINT_START` is called
+
+4. **G-code Thumbnails (Optional - for KlipperScreen)**:
+   - Go to `Printer Settings` → `Advanced`
+   - Enable **G-code thumbnails**
+   - Set thumbnail sizes:
+     - Large: 300x300 pixels (for preview)
+     - Small: 32x32 pixels (for list view)
+   - This allows KlipperScreen to display print previews
+
+5. **Network/Device Connection (Optional)**:
+   - Go to `Settings` → `Devices/Network`
+   - Add a new host:
+     - Host type: **Octo/Klipper**
+     - Host address: `http://YOUR_PRINTER_IP` (e.g., `http://192.168.1.100`)
+     - This allows direct printing from OrcaSlicer to your printer
+
+#### BambuLab Studio Configuration
+
+1. **Printer Profile Setup**:
+   - **Add Printer**: Go to `Printer` → `Add Printer`
+   - **Firmware Type**: Ensure firmware type is set to **Klipper** (if available)
+   - **Bed Size**: Set to 300x300mm (or your actual bed size)
+   - **Note**: BambuLab Studio is primarily designed for Bambu Lab printers, but can be configured for Klipper printers
+
+2. **Object Labeling (Required for KAMP)**:
+   - Object labeling is **enabled by default** in BambuLab Studio
+   - No additional configuration needed
+   - BambuLab Studio automatically generates `EXCLUDE_OBJECT_DEFINE` and `EXCLUDE_OBJECT_START` commands
+
+3. **Start G-code Configuration**:
+   - Go to `Printer Settings` → `Machine G-code` (or similar location)
+   - Ensure your `Start G-code` includes:
+     ```gcode
+     PRINT_START
+     ```
+   - **Do NOT** include `BED_MESH_CALIBRATE` in your start G-code - KAMP will handle this automatically
+   - Example start G-code:
+     ```gcode
+     PRINT_START EXTRUDER_TEMP=[first_layer_temperature] BED_TEMP=[first_layer_bed_temperature]
+     ```
+
+4. **G-code Thumbnails (Optional - for KlipperScreen)**:
+   - Go to `Printer Settings` → `Firmware` (or `Advanced`)
+   - Enable **G-code thumbnails**
+   - Set thumbnail sizes:
+     - Large: 300x300 pixels
+     - Small: 32x32 pixels
+
+5. **Network/Device Connection (Optional)**:
+   - Go to `Device` tab
+   - Add your printer by entering its IP address
+   - Test the connection
+
+#### Verify Object Labeling
+
+After configuring your slicer, verify that object labeling is working:
+
+1. **Slice a model** with multiple objects in your slicer (OrcaSlicer or BambuLab Studio)
+2. **Open the generated G-code file** in a text editor
+3. **Search for** `EXCLUDE_OBJECT_DEFINE` or `EXCLUDE_OBJECT_START`
+4. **If you see these commands**, object labeling is working correctly
+
+**Example G-code output** (what you should see):
+```gcode
+EXCLUDE_OBJECT_DEFINE NAME=object1 CENTER=150,150 POLYGON=[[100,100],[200,100],[200,200],[100,200]]
+EXCLUDE_OBJECT_DEFINE NAME=object2 CENTER=150,150 POLYGON=[[100,100],[200,100],[200,200],[100,200]]
+...
+EXCLUDE_OBJECT_START NAME=object1
+; printing object object1
+...
+EXCLUDE_OBJECT_END NAME=object1
+```
 
 ### Step 3: Include KAMP in printer.cfg
 
@@ -232,21 +316,21 @@ KAMP automatically hooks into the mesh creation process, so you don't need to ma
 
 ## Usage
 
-### Slicer Configuration
+### Slicer Configuration Summary
 
-**Important**: Your slicer must label objects in the G-code for KAMP to work. Both **OrcaSlicer** and **BambuLab Studio** handle this automatically.
+**Important**: Your slicer must be properly configured for Klipper and object labeling to work with KAMP.
 
-**OrcaSlicer**:
-- Object labeling is automatic - no configuration needed
-- Simply slice your models as normal
-- KAMP will automatically detect object boundaries from the G-code
+**Key Configuration Points**:
 
-**BambuLab Studio**:
-- Object labeling is automatic - no configuration needed
-- Simply slice your models as normal
-- KAMP will automatically detect object boundaries from the G-code
+1. **Firmware Type**: Set to **Klipper** (not Marlin) in your printer profile
+2. **Object Labeling**: Enabled by default in both OrcaSlicer and BambuLab Studio
+3. **Start G-code**: Must include `PRINT_START` macro call
+4. **Do NOT include `BED_MESH_CALIBRATE`** in start G-code - KAMP handles this automatically
+5. **G-code Thumbnails**: Enable for KlipperScreen preview support (optional)
 
-**Note**: Both slicers generate `EXCLUDE_OBJECT_DEFINE` and `EXCLUDE_OBJECT_START` commands in the G-code, which KAMP uses to determine print areas.
+**For detailed configuration steps**, see [Step 2: Configure Your Slicer](#step-2-configure-your-slicer) above.
+
+**Note**: Both slicers generate `EXCLUDE_OBJECT_DEFINE` and `EXCLUDE_OBJECT_START` commands in the G-code, which KAMP uses to determine print areas for adaptive meshing.
 
 ### Using KAMP
 

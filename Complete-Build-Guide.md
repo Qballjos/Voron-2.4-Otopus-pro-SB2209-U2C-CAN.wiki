@@ -318,7 +318,102 @@ Should see your SB2209 UUID (e.g., `a863bc1811c2`)
 
 ---
 
-#### Step 12: Restart and Verify
+#### Step 12: Critical Configuration Fixes
+**Time: ~15 minutes**
+
+**⚠️ IMPORTANT**: Before restarting Klipper, fix these critical configuration issues:
+
+1. **Enable Object Processing in Moonraker** (Required for KAMP):
+   ```bash
+   nano ~/printer_data/moonraker.conf
+   ```
+   
+   Find the `[file_manager]` section and change:
+   ```ini
+   [file_manager]
+   enable_object_processing: True  # Must be True for KAMP!
+   ```
+   
+   Save and restart Moonraker:
+   ```bash
+   sudo systemctl restart moonraker
+   ```
+
+2. **Enable KAMP Features**:
+   ```bash
+   nano ~/printer_data/config/KAMP/KAMP_Settings.cfg
+   ```
+   
+   Uncomment the KAMP includes you want to use:
+   ```ini
+   [include ./KAMP/Adaptive_Meshing.cfg]       # Enable adaptive meshing
+   [include ./KAMP/Voron_Purge.cfg]            # Enable adaptive Voron logo purging
+   # [include ./KAMP/Line_Purge.cfg]           # Alternative: line purge (choose one)
+   [include ./KAMP/Smart_Park.cfg]             # Enable Smart Park feature
+   ```
+   
+   **Note**: Set `variable_verbose_enable: False` once KAMP is working to reduce console spam.
+
+3. **Verify PRINT_START Macro** (Critical for KAMP):
+   ```bash
+   nano ~/printer_data/config/Macros.cfg
+   ```
+   
+   Check your `PRINT_START` macro. It should call `SETUP_KAMP_MESHING` but **NOT** call `BED_MESH_CALIBRATE` directly:
+   
+   **✅ CORRECT**:
+   ```gcode
+   SETUP_KAMP_MESHING DISPLAY_PARAMETERS=1 LED_ENABLE=1 FUZZ_ENABLE=1
+   # KAMP will automatically create adaptive mesh - don't call BED_MESH_CALIBRATE here
+   ```
+   
+   **❌ WRONG** (remove these lines if present):
+   ```gcode
+   BED_MESH_CLEAR
+   BED_MESH_CALIBRATE  # Remove this - KAMP handles it!
+   ```
+
+4. **Add Input Shaper Configuration** (If you have saved values):
+   ```bash
+   nano ~/printer_data/config/printer.cfg
+   ```
+   
+   Add after `[resonance_tester]` section:
+   ```ini
+   [input_shaper]
+   shaper_type_x = mzv
+   shaper_freq_x = 58.8
+   shaper_type_y = mzv
+   shaper_freq_y = 42.0
+   ```
+   
+   **Note**: If you haven't run input shaper calibration, skip this and run it later.
+
+5. **Uncomment PID Values** (If you have saved values):
+   ```bash
+   nano ~/printer_data/config/printer.cfg
+   ```
+   
+   Find the `[extruder]` and `[heater_bed]` sections and uncomment PID values if they're commented out:
+   ```ini
+   [extruder]
+   control: pid
+   pid_Kp: 39.833
+   pid_Ki: 13.976
+   pid_Kd: 28.382
+   
+   [heater_bed]
+   control: pid
+   pid_kp: 38.385
+   pid_ki: 1.662
+   pid_kd: 221.675
+   ```
+   
+   **Note**: If you don't have saved PID values, run PID calibration later.
+
+---
+
+#### Step 13: Restart and Verify
 **Time: ~10 minutes**
 
 1. **Restart Klipper**:
@@ -354,7 +449,7 @@ Should see your SB2209 UUID (e.g., `a863bc1811c2`)
 
 ### Phase 6: Additional Features Setup
 
-#### Step 13: Setup KAMP (Klipper Adaptive Meshing & Purging)
+#### Step 14: Setup KAMP (Klipper Adaptive Meshing & Purging)
 **Time: ~30 minutes**
 
 KAMP automatically creates bed meshes only where your print will be, saving time and reducing probe wear.
@@ -376,7 +471,7 @@ KAMP automatically creates bed meshes only where your print will be, saving time
 
 ---
 
-#### Step 14: Setup KlipperScreen (Optional)
+#### Step 15: Setup KlipperScreen (Optional)
 **Time: ~30 minutes**
 
 If you have a touchscreen display connected to your Raspberry Pad 5, set up KlipperScreen for local control.
@@ -391,7 +486,7 @@ If you have a touchscreen display connected to your Raspberry Pad 5, set up Klip
 
 ---
 
-#### Step 15: Setup Webcam with Crowsnest
+#### Step 16: Setup Webcam with Crowsnest
 **Time: ~20 minutes**
 
 Set up a webcam for monitoring your prints remotely.
@@ -409,7 +504,7 @@ Set up a webcam for monitoring your prints remotely.
 
 ### Phase 7: Initial Calibration & Testing
 
-#### Step 16: Initial Calibration
+#### Step 17: Initial Calibration
 **Time: ~1-2 hours**
 
 1. **PID Tune Heater Bed**:
@@ -452,7 +547,7 @@ Set up a webcam for monitoring your prints remotely.
 
 ---
 
-#### Step 17: Backup Your Configuration
+#### Step 18: Backup Your Configuration
 **Time: ~10 minutes**
 
 **⚠️ IMPORTANT**: Always backup your working configuration!
@@ -502,6 +597,11 @@ Use this checklist to verify your setup is complete:
 - [ ] `printer.cfg` updated with correct serial path
 - [ ] `SB2209.cfg` updated with correct CAN UUID
 - [ ] All include paths correct
+- [ ] **`moonraker.conf` has `enable_object_processing: True`** ⚠️ Critical for KAMP!
+- [ ] **KAMP includes uncommented in `KAMP_Settings.cfg`** ⚠️ Critical!
+- [ ] **`PRINT_START` macro doesn't call `BED_MESH_CALIBRATE` directly** ⚠️ Critical!
+- [ ] Input shaper configured (if calibrated)
+- [ ] PID values uncommented (if calibrated)
 - [ ] Klipper starts without errors
 - [ ] All MCUs connected (mcu + EBBCan)
 
